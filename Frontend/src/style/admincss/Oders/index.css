@@ -1,0 +1,75 @@
+/* Reuse variables from global or define local if needed, assuming global css vars are available */
+.order-controls {
+    background-color: var(--card-bg);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    animation: slideUpFade 0.5s ease forwards;
+}
+
+.orders-table-container {
+    overflow-x: auto;
+}
+
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.orders-table th {
+    padding: 1rem 1.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+    background-color: var(--bg-color);
+}
+
+.orders-table td {
+    padding: 1rem 1.5rem;
+    vertical-align: middle;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    border-bottom: 1px solid var(--bg-color);
+}
+
+.orders-table tr:last-child td {
+    border-bottom: none;
+}
+
+.orders-table tr:hover {
+    background-color: var(--bg-color);
+}
+
+/* Status Badges specific to Orders */
+.status-badge-order {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status-pending { background-color: var(--warning-light); color: #b45309; }
+.status-processing { background-color: var(--info-light); color: #1d4ed8; }
+.status-shipped { background-color: var(--primary-light); color: var(--primary-color); }
+.status-delivered { background-color: var(--secondary-light); color: #047857; }
+.status-cancelled { background-color: var(--danger-light); color: #b91c1c; }
+.status-refunded { background-color: var(--text-secondary); color: white; }
+
+.order-id {
+    font-family: monospace;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.customer-info {
+    font-weight: 500;
+    color: var(--text-main);
+}

@@ -1,0 +1,664 @@
+/* Navmenu.css */
+:root {
+    --mimic-indigo: #4f46e5;
+    --mimic-rose: #f43f5e;
+    --mimic-amber: #f59e0b;
+    --mimic-cyan: #06b6d4;
+    --mimic-black: #000000;
+    --mimic-white: #ffffff;
+    --mimic-slate-50: #f8fafc;
+    --mimic-slate-100: #f1f5f9;
+    --mimic-slate-200: #e2e8f0;
+    --mimic-slate-400: #94a3b8;
+    --mimic-slate-500: #64748b;
+    --mimic-slate-700: #334155;
+    --mimic-slate-900: #0f172a;
+    --mimic-slate-950: #020617;
+
+    --shadow-mimic: 8px 8px 0px 0px rgba(0, 0, 0, 1);
+    --shadow-mimic-sm: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+    --shadow-mimic-lg: 12px 12px 0px 0px rgba(0, 0, 0, 1);
+
+    --shadow-mimic-white: 8px 8px 0px 0px rgba(255, 255, 255, 1);
+    --shadow-mimic-white-sm: 4px 4px 0px 0px rgba(255, 255, 255, 1);
+
+    --font-outfit: 'Outfit', sans-serif;
+}
+
+/* Base resets handled by global css normally, but ensuring specific font here if needed */
+.mimic-navbar * {
+    /* font-family removal to use global Inter */
+    box-sizing: border-box;
+}
+
+/* Navbar Structure */
+.mimic-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 50;
+    border-bottom: 4px solid var(--mimic-black);
+    background-color: var(--mimic-white);
+    height: 80px;
+    overflow: visible;
+    /* Changed from hidden to visible */
+    transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s, border-color 0.3s;
+}
+
+.dark .mimic-navbar {
+    border-bottom-color: var(--mimic-white);
+    background-color: var(--mimic-slate-950);
+}
+
+.mimic-navbar.searching {
+    height: 480px;
+    overflow: hidden;
+    /* Clip search content if needed when expanded, usually fine */
+}
+
+.mimic-nav-container {
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo */
+.mimic-logo-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.mimic-logo-box {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 3px solid var(--mimic-black);
+    background-color: var(--mimic-black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s;
+}
+
+.dark .mimic-logo-box {
+    border-color: var(--mimic-white);
+    background-color: var(--mimic-white);
+}
+
+.mimic-logo-group:hover .mimic-logo-box {
+    transform: rotate(12deg);
+}
+
+.mimic-logo-text {
+    color: var(--mimic-white);
+    font-weight: 900;
+    font-size: 1.25rem;
+}
+
+.dark .mimic-logo-text {
+    color: var(--mimic-black);
+}
+
+.mimic-brand-name {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+    color: var(--mimic-slate-900);
+}
+
+.dark .mimic-brand-name {
+    color: var(--mimic-slate-100);
+}
+
+/* Main Nav */
+.mimic-main-nav {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .mimic-main-nav {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        font-size: 0.875rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+}
+
+.mimic-nav-link {
+    position: relative;
+    color: var(--mimic-slate-900);
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .mimic-nav-link {
+    color: var(--mimic-slate-100);
+}
+
+.mimic-nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 4px;
+    background: currentColor;
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mimic-nav-link:hover {
+    transform: translateY(-2px);
+    color: var(--mimic-indigo);
+}
+
+.mimic-nav-link:hover::after {
+    width: 100%;
+}
+
+/* Actions */
+.mimic-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.mimic-icon-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--mimic-black);
+    background-color: transparent;
+    cursor: pointer;
+    box-shadow: var(--shadow-mimic-sm);
+    color: var(--mimic-slate-900);
+    /* Simplified transition for smoother interaction */
+    transition: transform 0.15s cubic-bezier(0.2, 0, 0.1, 1), box-shadow 0.15s cubic-bezier(0.2, 0, 0.1, 1), background-color 0.3s, border-color 0.3s, color 0.3s;
+}
+
+.dark .mimic-icon-btn {
+    border-color: var(--mimic-white);
+    box-shadow: var(--shadow-mimic-white-sm);
+    color: var(--mimic-slate-100);
+}
+
+.mimic-icon-btn:active {
+    transform: translate(2px, 2px);
+    /* Reduced movement for snappier feel */
+    box-shadow: none !important;
+}
+
+.dark .mimic-icon-btn:active {
+    box-shadow: none !important;
+}
+
+.mimic-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+/* Icon enter animation for smooth switching */
+.mimic-icon-enter {
+    animation: icon-enter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes icon-enter {
+    0% {
+        transform: scale(0.5) rotate(-45deg);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+.mimic-relative {
+    position: relative;
+}
+
+.mimic-btn-indigo {
+    background-color: var(--mimic-indigo);
+    color: white;
+}
+
+.dark .mimic-btn-indigo {
+    color: white;
+}
+
+.mimic-badge {
+    position: absolute;
+    top: -0.5rem;
+    right: -0.5rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    background-color: var(--mimic-rose);
+    color: white;
+    font-size: 8px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--mimic-black);
+    border-radius: 9999px;
+}
+
+.dark .mimic-badge {
+    border-color: var(--mimic-white);
+}
+
+.mimic-divider {
+    height: 1.5rem;
+    width: 2px;
+    background-color: var(--mimic-slate-200);
+    margin: 0 0.25rem;
+}
+
+.dark .mimic-divider {
+    background-color: var(--mimic-slate-700);
+}
+
+
+/* Search Bar Area */
+.mimic-search-area {
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    /* Zero vertical padding when closed */
+    height: 0;
+    /* Zero height when closed */
+    overflow: hidden;
+    /* Hide content */
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mimic-navbar.searching .mimic-search-area {
+    opacity: 1;
+    height: auto;
+    padding-top: 1rem;
+    /* Restore padding */
+    padding-bottom: 1rem;
+    overflow: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.mimic-search-input {
+    width: 100%;
+    height: 3.5rem;
+    border: 3px solid var(--mimic-black);
+    padding: 0 1.5rem;
+    font-weight: 700;
+    background-color: var(--mimic-slate-50);
+    color: var(--mimic-slate-900);
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.dark .mimic-search-input {
+    border-color: var(--mimic-white);
+    background-color: var(--mimic-slate-900);
+    color: var(--mimic-slate-100);
+}
+
+.mimic-search-input:focus {
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.2);
+}
+
+.mimic-search-results {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.mimic-search-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.mimic-search-column-wide {
+    grid-column: span 3;
+}
+
+.mimic-search-title {
+    font-size: 0.75rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--mimic-slate-400);
+    margin-bottom: 1rem;
+}
+
+.mimic-search-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.mimic-search-list li {
+    cursor: pointer;
+    transition: color 0.2s;
+    color: var(--mimic-slate-900);
+}
+
+.dark .mimic-search-list li {
+    color: var(--mimic-slate-100);
+}
+
+.mimic-search-list li:hover {
+    color: var(--mimic-indigo);
+}
+
+.mimic-suggestion-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.mimic-suggestion-card {
+    border: 3px solid var(--mimic-black);
+    padding: 0.75rem;
+    background-color: var(--mimic-slate-50);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.dark .mimic-suggestion-card {
+    border-color: var(--mimic-white);
+    background-color: var(--mimic-slate-900);
+}
+
+.mimic-suggestion-icon {
+    width: 3rem;
+    height: 3rem;
+    border: 3px solid var(--mimic-black);
+    background-color: var(--mimic-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.dark .mimic-suggestion-icon {
+    border-color: var(--mimic-white);
+    background-color: var(--mimic-slate-800);
+}
+
+.mimic-suggestion-name {
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--mimic-slate-900);
+}
+
+.dark .mimic-suggestion-name {
+    color: var(--mimic-slate-100);
+}
+
+/* --- View Transitions for Dark Mode --- */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+    z-index: 1;
+}
+
+::view-transition-new(root) {
+    z-index: 9999;
+}
+
+html[data-transition="expand"]::view-transition-new(root) {
+    animation: circle-expand 0.7s cubic-bezier(0.8, 0, 0.2, 1) forwards;
+}
+
+html[data-transition="shrink"]::view-transition-old(root) {
+    animation: circle-shrink 0.7s cubic-bezier(0.8, 0, 0.2, 1) forwards;
+    z-index: 9999;
+}
+
+html[data-transition="shrink"]::view-transition-new(root) {
+    z-index: 1;
+}
+
+@keyframes circle-expand {
+    from {
+        clip-path: circle(0% at calc(100% - 110px) 40px);
+    }
+
+    to {
+        clip-path: circle(150% at calc(100% - 110px) 40px);
+    }
+}
+
+@keyframes circle-shrink {
+    from {
+        clip-path: circle(150% at calc(100% - 110px) 40px);
+    }
+
+    to {
+        clip-path: circle(0% at calc(100% - 110px) 40px);
+    }
+}
+
+/* User Dropdown - Mimic 2D Premium */
+.mimic-user-avatar-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mimic-icon-btn:hover .mimic-user-avatar-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.mimic-dropdown {
+    position: absolute;
+    top: 130%;
+    /* Spacing from button */
+    right: -10px;
+    /* Align with right edge */
+    width: 280px;
+    background-color: var(--mimic-white);
+    border: 3px solid var(--mimic-black);
+    box-shadow: 10px 10px 0px rgba(0, 0, 0, 1);
+    /* Deep shadow */
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transform-origin: top right;
+    transform: scale(0.8) translateY(-20px) skewX(-2deg);
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease,
+        transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    /* Spring effect */
+}
+
+.dark .mimic-dropdown {
+    background-color: var(--mimic-slate-900);
+    border-color: var(--mimic-white);
+    box-shadow: 10px 10px 0px rgba(255, 255, 255, 0.2);
+}
+
+.mimic-dropdown.open {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1) translateY(0) skewX(0deg);
+}
+
+/* Header Design */
+.mimic-dropdown-header {
+    position: relative;
+    padding: 1.5rem;
+    background: repeating-linear-gradient(45deg,
+            var(--mimic-slate-50),
+            var(--mimic-slate-50) 10px,
+            var(--mimic-slate-100) 10px,
+            var(--mimic-slate-100) 20px);
+    border-bottom: 3px solid var(--mimic-black);
+    display: flex;
+    align-items: center;
+    /* Center items vertically */
+    justify-content: flex-start;
+    /* Align left */
+    overflow: hidden;
+}
+
+.dark .mimic-dropdown-header {
+    background: repeating-linear-gradient(45deg,
+            var(--mimic-slate-800),
+            var(--mimic-slate-800) 10px,
+            var(--mimic-slate-900) 10px,
+            var(--mimic-slate-900) 20px);
+    border-color: var(--mimic-white);
+}
+
+.mimic-user-name-large {
+    font-size: 1.25rem;
+    /* Adjusted for side-by-side fit */
+    font-weight: 900;
+    color: var(--mimic-slate-900);
+    text-transform: uppercase;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    position: relative;
+    z-index: 1;
+}
+
+.dark .mimic-user-name-large {
+    color: var(--mimic-slate-100);
+}
+
+.mimic-user-role {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: var(--mimic-black);
+    background-color: var(--mimic-amber);
+    padding: 0.15rem 0.5rem;
+    border: 2px solid var(--mimic-black);
+    box-shadow: 2px 2px 0px rgba(0, 0, 0, 1);
+    text-transform: uppercase;
+    transform: rotate(-2deg);
+    margin-left: 0.5rem;
+    /* Spacing from name */
+}
+
+/* Staggered List Items */
+.mimic-dropdown-list {
+    list-style: none;
+    padding: 0.5rem;
+    margin: 0;
+    background-color: var(--mimic-white);
+}
+
+.dark .mimic-dropdown-list {
+    background-color: var(--mimic-slate-900);
+}
+
+.mimic-dropdown-item {
+    display: block;
+    /* Removed flex since no icons */
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    color: var(--mimic-slate-900);
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    transition: all 0.2s cubic-bezier(0.2, 0, 0.1, 1);
+    text-transform: uppercase;
+    /* Match design language */
+    letter-spacing: 0.05em;
+
+    /* Initial state for stagger animation */
+    opacity: 0;
+    transform: translateX(-10px);
+}
+
+.dark .mimic-dropdown-item {
+    color: var(--mimic-slate-100);
+    border-color: var(--mimic-slate-800);
+}
+
+/* Stagger Delays when Open */
+.mimic-dropdown.open .mimic-dropdown-item {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.mimic-dropdown.open .mimic-dropdown-item:nth-child(1) {
+    transition-delay: 0.1s;
+}
+
+.mimic-dropdown.open .mimic-dropdown-item:nth-child(2) {
+    transition-delay: 0.15s;
+}
+
+.mimic-dropdown.open .mimic-dropdown-item:nth-child(3) {
+    transition-delay: 0.2s;
+}
+
+/* Interactive Hover States */
+.mimic-dropdown-item:hover {
+    background-color: var(--mimic-slate-50);
+    border-color: var(--mimic-black);
+    transform: translateX(5px) !important;
+    box-shadow: 4px 4px 0px var(--mimic-black);
+}
+
+.dark .mimic-dropdown-item:hover {
+    background-color: var(--mimic-slate-800);
+    border-color: var(--mimic-white);
+    box-shadow: 4px 4px 0px var(--mimic-white);
+}
+
+/* Last item (Logout) specific style */
+.mimic-dropdown-item.item-logout:hover {
+    background-color: #fff1f2;
+    border-color: var(--mimic-rose);
+    box-shadow: 4px 4px 0px var(--mimic-rose);
+    color: var(--mimic-rose);
+}
+
+.dark .mimic-dropdown-item.item-logout:hover {
+    background-color: #4c0519;
+    border-color: var(--mimic-rose);
+    box-shadow: 4px 4px 0px var(--mimic-rose);
+}
+
+/* Remove Divider */
+.mimic-divider-horizontal {
+    display: none;
+}

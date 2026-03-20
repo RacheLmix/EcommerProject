@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="vi" class="light scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MimicStore | Siêu Phẩm Công Nghệ 2D</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        'mimic-indigo': '#4f46e5',
+                        'mimic-rose': '#f43f5e',
+                        'mimic-amber': '#f59e0b',
+                        'mimic-cyan': '#06b6d4',
+                    },
+                    boxShadow: {
+                        'mimic': '8px 8px 0px 0px rgba(0,0,0,1)',
+                        'mimic-sm': '4px 4px 0px 0px rgba(0,0,0,1)',
+                        'mimic-lg': '12px 12px 0px 0px rgba(0,0,0,1)',
+                        'mimic-white': '8px 8px 0px 0px rgba(255,255,255,1)',
+                        'mimic-white-sm': '4px 4px 0px 0px rgba(255,255,255,1)',
+                    },
+                    animation: {
+                        'reveal-up': 'revealUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        revealUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .mimic-border {
+            border: 3px solid #000;
+        }
+
+        .dark .mimic-border {
+            border: 3px solid #fff;
+        }
+
+        .mimic-button {
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .mimic-button:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 1) !important;
+        }
+
+        .dark .mimic-button:active {
+            box-shadow: 0px 0px 0px 0px rgba(255, 255, 255, 1) !important;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-1 {
+            transition-delay: 0.1s;
+        }
+
+        .stagger-2 {
+            transition-delay: 0.2s;
+        }
+
+        .stagger-3 {
+            transition-delay: 0.3s;
+        }
+
+        /* Grid Pattern Background */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+        }
+
+        .dark .bg-grid {
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        }
+
+        /* Refined Circular Dark Mode Transition */
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation: none;
+            mix-blend-mode: normal;
+        }
+
+        ::view-transition-old(root) {
+            z-index: 1;
+        }
+
+        ::view-transition-new(root) {
+            z-index: 9999;
+        }
+
+        /* Directional Targeting */
+        [data-transition="expand"]::view-transition-new(root) {
+            animation: circle-expand 0.7s cubic-bezier(0.8, 0, 0.2, 1) forwards;
+        }
+
+        [data-transition="shrink"]::view-transition-old(root) {
+            animation: circle-shrink 0.7s cubic-bezier(0.8, 0, 0.2, 1) forwards;
+            z-index: 9999;
+        }
+
+        [data-transition="shrink"]::view-transition-new(root) {
+            z-index: 1;
+        }
+
+        @keyframes circle-expand {
+            from {
+                clip-path: circle(0% at calc(100% - 110px) 40px);
+            }
+
+            to {
+                clip-path: circle(150% at calc(100% - 110px) 40px);
+            }
+        }
+
+        @keyframes circle-shrink {
+            from {
+                clip-path: circle(150% at calc(100% - 110px) 40px);
+            }
+
+            to {
+                clip-path: circle(0% at calc(100% - 110px) 40px);
+            }
+        }
+
+        #navbar {
+            transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #search-bar {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0;
+            transform: translateY(-10px);
+            pointer-events: none;
+        }
+
+        #navbar.searching {
+            height: 480px;
+        }
+
+        #navbar.searching #search-bar {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Nav Link Animations */
+        .nav-link {
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 4px;
+            background: currentColor;
+            transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-link:hover {
+            transform: translateY(-2px);
+            color: #4f46e5;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black transition-colors duration-500 overflow-x-hidden bg-grid">
+
+    <header id="navbar"
+        class="fixed top-0 left-0 w-full z-50 border-b-4 border-black dark:border-white bg-white dark:bg-slate-950 h-20 overflow-hidden transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center gap-2 group cursor-pointer">
+                <div
+                    class="w-10 h-10 mimic-border bg-black dark:bg-white flex items-center justify-center rotate-0 group-hover:rotate-12 transition-transform">
+                    <span class="text-white dark:text-black font-black text-xl">M</span>
+                </div>
+                <span class="text-2xl font-black tracking-tighter uppercase">MimicStore</span>
+            </a>
+
+            <!-- Main Nav -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-bold uppercase tracking-wider">
+                <a href="index.html" class="nav-link">Trang chủ</a>
+                <a href="Client/products.html" class="nav-link">Sản phẩm</a>
+                <a href="#" class="nav-link">Build PC</a>
+                <a href="#" class="nav-link">Danh mục</a>
+                <a href="#" class="nav-link">Liên hệ</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-3">
+                <button onclick="toggleSearch()"
+                    class="w-10 h-10 flex items-center justify-center mimic-border mimic-button shadow-mimic-sm dark:shadow-mimic-white-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </button>
+                <button onclick="toggleDarkMode()"
+                    class="w-10 h-10 flex items-center justify-center mimic-border mimic-button shadow-mimic-sm dark:shadow-mimic-white-sm">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                </button>
+                <div class="h-6 w-[2px] bg-slate-200 dark:bg-slate-700 mx-1"></div>
+                <a href="Client/wishlist.html"
+                    class="w-10 h-10 flex items-center justify-center mimic-border mimic-button shadow-mimic-sm dark:shadow-mimic-white-sm relative">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                            d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+                        </path>
+                    </svg>
+                </a>
+                <a href="Client/cart.html"
+                    class="w-10 h-10 flex items-center justify-center mimic-border mimic-button shadow-mimic-sm dark:shadow-mimic-white-sm bg-mimic-indigo text-white relative">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                            d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                    <span
+                        class="absolute -top-2 -right-2 w-5 h-5 bg-mimic-rose text-white text-[8px] font-black flex items-center justify-center mimic-border rounded-full">3</span>
+                </a>
+                <a href="Client/login.html"
+                    class="w-10 h-10 flex items-center justify-center mimic-border mimic-button shadow-mimic-sm dark:shadow-mimic-white-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                            d="M12 14a7 7 0 00-7 7h14a7 7 0 00-7-7zM16 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        <!-- Expandable Search Bar Area -->
+        <div id="search-bar" class="max-w-7xl mx-auto px-6 pt-4">
+            <input type="text" placeholder="Tìm kiếm sản phẩm, linh kiện..."
+                class="w-full h-14 mimic-border px-6 font-bold bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-4 focus:ring-mimic-indigo/20 transition-all text-xl mb-6">
+
+            <!-- Trending/Results Placeholder -->
+            <div id="search-results" class="grid grid-cols-4 gap-6">
+                <div class="space-y-4">
+                    <h4 class="text-xs font-black uppercase text-slate-400">Xu hướng</h4>
+                    <ul class="space-y-2 text-sm font-bold">
+                        <li class="hover:text-mimic-indigo cursor-pointer transition-colors"># RTX 5090 Series</li>
+                        <li class="hover:text-mimic-indigo cursor-pointer transition-colors"># Mechanical Keyboards</li>
+                        <li class="hover:text-mimic-indigo cursor-pointer transition-colors"># OLED Monitors</li>
+                    </ul>
+                </div>
+                <!-- Mock Results -->
+                <div class="col-span-3">
+                    <h4 class="text-xs font-black uppercase text-slate-400 mb-4">Gợi ý sản phẩm</h4>
+                    <div class="grid grid-cols-3 gap-6">
+                        <div class="mimic-border p-3 bg-slate-50 dark:bg-slate-900 flex items-center gap-3">
+                            <div
+                                class="w-12 h-12 mimic-border bg-white dark:bg-slate-800 flex items-center justify-center">
+                                ⌨️</div>
+                            <div class="text-[10px] font-black uppercase">Mech Keyboard Lite</div>
+                        </div>
+                        <div class="mimic-border p-3 bg-slate-50 dark:bg-slate-900 flex items-center gap-3">
+                            <div
+                                class="w-12 h-12 mimic-border bg-white dark:bg-slate-800 flex items-center justify-center">
+                                🖱️</div>
+                            <div class="text-[10px] font-black uppercase">Mimic Mouse Pro</div>
+                        </div>
+                        <div class="mimic-border p-3 bg-slate-50 dark:bg-slate-900 flex items-center gap-3">
+                            <div
+                                class="w-12 h-12 mimic-border bg-white dark:bg-slate-800 flex items-center justify-center">
+                                🎧</div>
+                            <div class="text-[10px] font-black uppercase">Studio Headset</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-48 pb-32 px-6 min-h-screen">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <div class="space-y-10">
+                <div
+                    class="inline-block mimic-border bg-mimic-cyan px-6 py-2 font-black uppercase tracking-widest shadow-mimic-sm dark:shadow-mimic-white-sm rotate-[-2deg] opacity-0 animate-[revealUp_0.6s_ease-out_forwards]">
+                    Next-Gen Hardware
+                </div>
+                <h1
+                    class="text-7xl md:text-8xl font-black leading-[0.8] uppercase opacity-0 animate-[revealUp_0.6s_0.2s_ease-out_forwards]">
+                    Level Up <br>
+                    <span class="text-mimic-rose">Your</span> <br>
+                    Setup.
+                </h1>
+                <p
+                    class="text-xl md:text-2xl font-bold text-slate-600 dark:text-slate-400 opacity-0 animate-[revealUp_0.6s_0.4s_ease-out_forwards]">
+                    Laptops đỉnh cao, PC gaming cực chất và linh kiện VGA mạnh mẽ nhất. Tất cả trong diện mạo 2D hiện
+                    đại.
+                </p>
+                <div class="flex flex-wrap gap-6 opacity-0 animate-[revealUp_0.6s_0.6s_ease-out_forwards]">
+                    <button
+                        class="mimic-border bg-mimic-indigo text-white px-10 py-5 text-xl font-black uppercase tracking-widest shadow-mimic dark:shadow-mimic-white mimic-button hover:translate-y-[-4px]">
+                        Mua Ngay
+                    </button>
+                    <button
+                        class="mimic-border bg-white dark:bg-slate-900 px-10 py-5 text-xl font-black uppercase tracking-widest shadow-mimic dark:shadow-mimic-white mimic-button hover:translate-y-[-4px]">
+                        Tư Vấn Build PC
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hero Graphic (Mimic 2D Laptop/PC) -->
+            <div class="relative opacity-0 animate-[revealUp_0.8s_0.8s_ease-out_forwards]">
+                <div
+                    class="relative z-10 mimic-border bg-white dark:bg-slate-900 p-6 shadow-mimic-lg dark:shadow-mimic-white animate-float">
+                    <!-- Top bar -->
+                    <div class="h-8 mimic-border border-b-4 bg-black dark:bg-white mb-6 flex items-center px-4 gap-2">
+                        <div class="w-3 h-3 rounded-full bg-white dark:bg-black"></div>
+                        <div class="w-3 h-3 rounded-full bg-white dark:bg-black"></div>
+                        <span class="ml-auto text-[10px] font-black uppercase text-white dark:text-black">Power
+                            ON</span>
+                    </div>
+
+                    <!-- Main Screen Area -->
+                    <div
+                        class="aspect-video bg-slate-100 dark:bg-slate-800 mimic-border p-6 flex flex-col justify-center items-center gap-6 overflow-hidden relative group">
+                        <!-- Decorative 2D VGA Card -->
+                        <div
+                            class="w-48 h-24 mimic-border bg-mimic-indigo flex flex-col justify-between p-3 rotate-3 shadow-mimic-sm dark:shadow-mimic-white-sm">
+                            <div class="flex gap-2">
+                                <div class="w-10 h-10 rounded-full mimic-border bg-white/20 animate-spin"
+                                    style="animation-duration: 3s;"></div>
+                                <div class="w-10 h-10 rounded-full mimic-border bg-white/20 animate-spin"
+                                    style="animation-duration: 3s;"></div>
+                            </div>
+                            <div class="h-3 w-full bg-white/30 mimic-border border-1"></div>
+                            <span class="text-[8px] font-black text-white">RTX 5090 Ti</span>
+                        </div>
+
+                        <!-- Decorative Text elements -->
+                        <div class="text-center">
+                            <div class="text-4xl font-black uppercase tracking-tighter leading-none mb-2">4K Ultra</div>
+                            <div class="h-2 w-32 bg-mimic-rose mx-auto mimic-border"></div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom status -->
+                    <div class="mt-6 flex justify-between items-center px-2">
+                        <div class="flex gap-2">
+                            <div class="w-4 h-4 bg-mimic-amber mimic-border"></div>
+                            <div class="w-4 h-4 bg-mimic-cyan mimic-border"></div>
+                        </div>
+                        <span class="text-xs font-black uppercase">System Optimized</span>
+                    </div>
+                </div>
+                <!-- Stacked background box -->
+                <div
+                    class="absolute -top-8 -left-8 w-full h-full mimic-border border-dashed bg-transparent -z-10 rotate-[3deg]">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Grid Section -->
+    <section id="products" class="py-32 px-6 border-y-4 border-black dark:border-white bg-slate-50 dark:bg-slate-900">
+        <div class="max-w-7xl mx-auto">
+            <!-- Redesigned Showcase Header -->
+            <div class="reveal mb-32 flex flex-col items-center text-center">
+                <div
+                    class="mimic-border bg-black dark:bg-white text-white dark:text-black px-12 py-6 shadow-mimic-lg dark:shadow-mimic-white mb-10 rotate-[-1deg] relative">
+                    <!-- Decorative corner dot -->
+                    <div class="absolute -top-2 -left-2 w-4 h-4 bg-mimic-indigo mimic-border rounded-full"></div>
+                    <h2 class="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-none">
+                        Hardware Showcase
+                    </h2>
+                </div>
+                <p
+                    class="text-xl font-bold text-slate-500 dark:text-slate-400 max-w-2xl mb-12 uppercase tracking-widest text-xs">
+                    Tuyển tập linh kiện mạnh mẽ nhất cho Gaming & Content Creation
+                </p>
+
+                <!-- Centered Filters -->
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button
+                        class="px-8 py-3 mimic-border bg-mimic-indigo text-white font-black uppercase tracking-widest text-xs shadow-mimic-sm hover:translate-y-[-2px] mimic-button">Laptops</button>
+                    <button
+                        class="px-8 py-3 mimic-border bg-white dark:bg-slate-800 text-black dark:text-white font-black uppercase tracking-widest text-xs shadow-mimic-sm dark:shadow-mimic-white-sm hover:translate-y-[-2px] mimic-button">VGA
+                        Cards</button>
+                    <button
+                        class="px-8 py-3 mimic-border bg-white dark:bg-slate-800 text-black dark:text-white font-black uppercase tracking-widest text-xs shadow-mimic-sm dark:shadow-mimic-white-sm hover:translate-y-[-2px] mimic-button">Build
+                        PC</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Product 1: Laptop -->
+                <div class="reveal group">
+                    <div
+                        class="p-4 mimic-border bg-white dark:bg-slate-950 shadow-mimic dark:shadow-mimic-white transition-all duration-300 hover:translate-y-[-8px] hover:shadow-mimic-lg dark:hover:shadow-mimic-white">
+                        <div
+                            class="aspect-square bg-slate-100 dark:bg-slate-800 mimic-border flex items-center justify-center mb-6 relative overflow-hidden">
+                            <span class="text-6xl">💻</span>
+                            <div
+                                class="absolute top-4 left-4 bg-mimic-rose text-white text-[10px] font-black px-2 py-1 mimic-border shadow-mimic-sm uppercase tracking-tighter">
+                                -15%</div>
+                        </div>
+                        <div class="px-4 pb-4">
+                            <h3 class="text-xl font-black uppercase mb-1">Apex Pro 16</h3>
+                            <p class="text-xs font-bold text-slate-500 mb-6 uppercase">RTX 4080 • i9-14900HX • 32GB</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-black text-mimic-indigo tracking-tighter">$2,499</span>
+                                <button
+                                    class="w-12 h-12 mimic-border bg-black dark:bg-white text-white dark:text-black flex items-center justify-center mimic-button shadow-mimic-sm dark:shadow-mimic-white-sm hover:translate-y-[-2px]">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                            d="M12 4v16m8-8H4"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2: VGA -->
+                <div class="reveal stagger-1 group">
+                    <div
+                        class="p-4 mimic-border bg-white dark:bg-slate-950 shadow-mimic dark:shadow-mimic-white transition-all duration-300 hover:translate-y-[-8px] hover:shadow-mimic-lg dark:hover:shadow-mimic-white">
+                        <div
+                            class="aspect-square bg-slate-100 dark:bg-slate-800 mimic-border flex items-center justify-center mb-6 relative overflow-hidden">
+                            <span class="text-6xl">⚡</span>
+                            <div
+                                class="absolute top-4 right-4 bg-mimic-amber text-black text-[10px] font-black px-2 py-1 mimic-border shadow-mimic-sm uppercase tracking-tighter">
+                                Hot Item</div>
+                        </div>
+                        <div class="px-4 pb-4">
+                            <h3 class="text-xl font-black uppercase mb-1">Ultra VGA V3</h3>
+                            <p class="text-xs font-bold text-slate-500 mb-6 uppercase">24GB GDDR6X • Triple Fan</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-black text-mimic-indigo tracking-tighter">$1,699</span>
+                                <button
+                                    class="w-12 h-12 mimic-border bg-black dark:bg-white text-white dark:text-black flex items-center justify-center mimic-button shadow-mimic-sm dark:shadow-mimic-white-sm hover:translate-y-[-2px]">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                            d="M12 4v16m8-8H4"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3: PC Build -->
+                <div class="reveal stagger-2 group">
+                    <div
+                        class="p-4 mimic-border bg-white dark:bg-slate-950 shadow-mimic dark:shadow-mimic-white transition-all duration-300 hover:translate-y-[-8px] hover:shadow-mimic-lg dark:hover:shadow-mimic-white">
+                        <div
+                            class="aspect-square bg-slate-100 dark:bg-slate-800 mimic-border flex items-center justify-center mb-6 relative overflow-hidden">
+                            <span class="text-6xl">🖥️</span>
+                            <div
+                                class="absolute bottom-4 left-4 bg-mimic-cyan text-white text-[10px] font-black px-2 py-1 mimic-border shadow-mimic-sm uppercase tracking-tighter">
+                                Custom Kit</div>
+                        </div>
+                        <div class="px-4 pb-4">
+                            <h3 class="text-xl font-black uppercase mb-1">Godlike PC Kit</h3>
+                            <p class="text-xs font-bold text-slate-500 mb-6 uppercase">Ryzen 9 7950X • Custom Loop</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-black text-mimic-indigo tracking-tighter">$3,899</span>
+                                <button
+                                    class="w-12 h-12 mimic-border bg-black dark:bg-white text-white dark:text-black flex items-center justify-center mimic-button shadow-mimic-sm dark:shadow-mimic-white-sm hover:translate-y-[-2px]">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                            d="M12 4v16m8-8H4"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-20 text-center reveal">
+                <button
+                    class="mimic-border bg-black dark:bg-white text-white dark:text-black px-12 py-5 text-lg font-black uppercase tracking-widest shadow-mimic dark:shadow-mimic-white mimic-button hover:translate-y-[-4px]">
+                    Xem tất cả sản phẩm
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Build PC Promo Section -->
+    <section id="build-pc" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-20 items-center">
+            <div class="lg:w-1/2 reveal">
+                <div class="relative">
+                    <div
+                        class="mimic-border bg-white dark:bg-slate-900 overflow-hidden shadow-mimic-lg dark:shadow-mimic-white rotate-[-3deg]">
+                        <div
+                            class="h-10 border-b-4 border-black dark:border-white bg-slate-100 dark:bg-slate-800 flex items-center px-4">
+                            <span class="text-xs font-black uppercase tracking-widest">PC Configurator V1.0</span>
+                        </div>
+                        <div class="p-8 space-y-6">
+                            <div class="space-y-2">
+                                <div
+                                    class="h-12 mimic-border bg-mimic-indigo/10 flex items-center px-4 justify-between">
+                                    <span class="font-black text-xs uppercase">Mainboard</span>
+                                    <span class="font-black text-xs uppercase text-mimic-indigo">Z790 Elite</span>
+                                </div>
+                                <div class="h-12 mimic-border bg-mimic-rose/10 flex items-center px-4 justify-between">
+                                    <span class="font-black text-xs uppercase">CPU</span>
+                                    <span class="font-black text-xs uppercase text-mimic-rose">Core i9 14900K</span>
+                                </div>
+                                <div class="h-12 mimic-border bg-mimic-amber/10 flex items-center px-4 justify-between">
+                                    <span class="font-black text-xs uppercase">GPU</span>
+                                    <span class="font-black text-xs uppercase text-mimic-amber">RTX 4090 OC</span>
+                                </div>
+                            </div>
+                            <div
+                                class="h-20 mimic-border bg-black dark:bg-white flex items-center justify-between px-6">
+                                <span class="text-white dark:text-black font-black uppercase">Total:</span>
+                                <span
+                                    class="text-white dark:text-black font-black text-2xl tracking-tighter">$4,299</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Decorative Sticker -->
+                    <div
+                        class="absolute -top-10 -right-10 w-28 h-28 mimic-border bg-mimic-cyan rounded-full flex items-center justify-center shadow-mimic-sm dark:shadow-mimic-white-sm rotate-12 z-20">
+                        <span class="text-xl font-black uppercase text-center leading-none">Build<br>Expert</span>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:w-1/2 space-y-10 reveal stagger-1">
+                <h2 class="text-5xl font-black uppercase leading-tight text-center lg:text-left">Tự Hào <br> <span
+                        class="bg-black dark:bg-white text-white dark:text-black px-4">PC Của Bạn.</span></h2>
+                <p class="text-xl font-bold text-slate-600 dark:text-slate-400 text-center lg:text-left">
+                    Sử dụng công cụ cấu hình thông minh để tìm ra những linh kiện tương thích nhất. Chúng tôi cam kết
+                    100% về chất lượng build.
+                </p>
+                <div class="grid grid-cols-2 gap-6">
+                    <div
+                        class="p-6 mimic-border bg-slate-100 dark:bg-slate-800 shadow-mimic-sm dark:shadow-mimic-white-sm">
+                        <div class="text-3xl mb-2">🧊</div>
+                        <div class="font-black uppercase text-xs">Cực Mát</div>
+                    </div>
+                    <div
+                        class="p-6 mimic-border bg-slate-100 dark:bg-slate-800 shadow-mimic-sm dark:shadow-mimic-white-sm">
+                        <div class="text-3xl mb-2">⚡</div>
+                        <div class="font-black uppercase text-xs">Siêu Tốc</div>
+                    </div>
+                </div>
+                <div class="text-center lg:text-left">
+                    <button
+                        class="mimic-border bg-mimic-indigo text-white px-10 py-5 text-xl font-black uppercase tracking-widest shadow-mimic dark:shadow-mimic-white mimic-button hover:translate-y-[-4px]">
+                        Bắt đầu Build PC
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta" class="py-40 px-6">
+        <div class="max-w-5xl mx-auto reveal text-center">
+            <div
+                class="mimic-border bg-mimic-indigo p-16 md:p-32 shadow-mimic-lg dark:shadow-mimic-white rotate-[1deg] group overflow-hidden relative">
+                <!-- Decorative BG Text -->
+                <div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
+                    <span class="text-[200px] font-black uppercase tracking-tighter">TECH</span>
+                </div>
+
+                <h2 class="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter mb-12 relative z-10">
+                    Bứt Phá <br> Công Nghệ.</h2>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-8 relative z-10">
+                    <button
+                        class="w-full sm:w-auto mimic-border bg-white text-black px-12 py-6 text-2xl font-black uppercase tracking-widest shadow-mimic-sm dark:shadow-mimic-white-sm active:translate-y-[2px] active:shadow-none transition-all">
+                        Xem Voucher
+                    </button>
+                    <button
+                        class="w-full sm:w-auto mimic-border bg-black text-white px-12 py-6 text-2xl font-black uppercase tracking-widest shadow-mimic-sm dark:shadow-mimic-white-sm active:translate-y-[2px] active:shadow-none transition-all">
+                        Liên Hệ Sale
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        class="py-24 px-6 border-t-8 border-black dark:border-white bg-white dark:bg-slate-950 relative overflow-hidden">
+        <!-- Decoration -->
+        <div
+            class="absolute top-0 right-0 w-64 h-64 bg-slate-50 dark:bg-slate-900 -z-10 translate-x-1/2 -translate-y-1/2 rotate-45 border-l-8 border-black dark:border-white">
+        </div>
+
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-20">
+                <!-- Brand Info -->
+                <div class="space-y-8">
+                    <div
+                        class="text-4xl font-black tracking-tighter uppercase underline decoration-mimic-indigo decoration-8 underline-offset-4">
+                        MimicStore
+                    </div>
+                    <p
+                        class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest leading-relaxed">
+                        Hệ sinh thái linh kiện và giải pháp công nghệ 2D hàng đầu. Đơn giản, mạnh mẽ và thô chất.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="w-12 h-12 mimic-border flex items-center justify-center bg-slate-100 dark:bg-slate-800 mimic-button shadow-mimic-sm dark:shadow-mimic-white-sm hover:translate-y-[-2px]">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-12 h-12 mimic-border flex items-center justify-center bg-slate-100 dark:bg-slate-800 mimic-button shadow-mimic-sm dark:shadow-mimic-white-sm hover:translate-y-[-2px]">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.84 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-12 h-12 mimic-border flex items-center justify-center bg-slate-100 dark:bg-slate-800 mimic-button shadow-mimic-sm dark:shadow-mimic-white-sm hover:translate-y-[-2px]">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Shop Links -->
+                <div>
+                    <h4 class="text-xl font-black uppercase mb-8 flex items-center gap-2">
+                        <div class="w-4 h-4 bg-mimic-indigo mimic-border"></div>
+                        Mua Sắm
+                    </h4>
+                    <ul
+                        class="space-y-4 text-sm font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                        <li><a href="#" class="hover:text-black dark:hover:text-white transition-colors">Laptops
+                                Gaming</a></li>
+                        <li><a href="#" class="hover:text-black dark:hover:text-white transition-colors">VGA Series</a>
+                        </li>
+                        <li><a href="#" class="hover:text-black dark:hover:text-white transition-colors">Mainboards</a>
+                        </li>
+                        <li><a href="#" class="hover:text-black dark:hover:text-white transition-colors">PC Đồng Bộ</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Support Links -->
+                <div>
+                    <h4 class="text-xl font-black uppercase mb-8 flex items-center gap-2">
+                        <div class="w-4 h-4 bg-mimic-rose mimic-border"></div>
+                        Hỗ Trợ
+                    </h4>
+                    <ul
+                        class="space-y-4 text-sm font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                        <li><a href="#" class="hover:text-black dark:hover:text-white transition-colors">Build PC
+                                Guide</a></li>
+                        <li><a href="#" class="hover:text-black dark:hover:text-white transition-colors">Bảo Hành</a>
+                        </li>
+                        <li><a href="#" class="hover:text-black dark:hover:text-white transition-colors">Giao Hàng</a>
+                        </li>
+                        <li><a href="#" class="hover:text-black dark:hover:text-white transition-colors">FAQs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="space-y-8">
+                    <h4 class="text-xl font-black uppercase flex items-center gap-2">
+                        <div class="w-4 h-4 bg-mimic-amber mimic-border"></div>
+                        Newsletter
+                    </h4>
+                    <p class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Đăng ký để
+                        nhận ưu đãi tech mới nhất.</p>
+                    <div class="space-y-4">
+                        <input type="email" placeholder="Email của bạn"
+                            class="w-full mimic-border p-4 bg-slate-100 dark:bg-slate-800 font-bold text-sm outline-none focus:bg-white dark:focus:bg-slate-900 transition-all">
+                        <button
+                            class="w-full mimic-border bg-black dark:bg-white text-white dark:text-black py-4 font-black uppercase tracking-widest mimic-button shadow-mimic-sm dark:shadow-mimic-white-sm">
+                            Đăng Ký
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div
+                class="pt-12 border-t-4 border-black dark:border-white flex flex-col md:row items-center justify-between gap-8">
+                <div class="text-xs font-black uppercase tracking-[0.2em] text-slate-400 flex items-center gap-2">
+                    <div class="w-2 h-2 bg-mimic-cyan rounded-full animate-pulse"></div>
+                    © 2026 MimicStore. Build with raw power.
+                </div>
+                <div
+                    class="flex flex-wrap justify-center gap-12 text-[10px] font-black uppercase tracking-widest text-slate-500">
+                    <a href="#" class="hover:text-black dark:hover:text-white transition-all">Quyền Riêng Tư</a>
+                    <a href="#" class="hover:text-black dark:hover:text-white transition-all">Điều Khoản Phục Vụ</a>
+                    <a href="#" class="hover:text-black dark:hover:text-white transition-all">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Intersection Observer for Reveal Animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        function toggleSearch() {
+            document.getElementById('navbar').classList.toggle('searching');
+        }
+
+        // Dark Mode Toggle with Better Directional Transition
+        async function toggleDarkMode() {
+            const html = document.documentElement;
+            const isDark = html.classList.contains('dark');
+            const newTheme = isDark ? 'light' : 'dark';
+
+            if (!document.startViewTransition) {
+                html.classList.toggle('dark');
+                localStorage.theme = newTheme;
+                return;
+            }
+
+            // Set transition direction: 
+            // light -> dark = expand
+            // dark -> light = shrink
+            html.setAttribute('data-transition', isDark ? 'shrink' : 'expand');
+
+            const transition = document.startViewTransition(() => {
+                html.classList.toggle('dark');
+                localStorage.theme = newTheme;
+            });
+
+            try {
+                await transition.finished;
+            } finally {
+                html.removeAttribute('data-transition');
+            }
+        }
+
+        // Initialize Theme
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        // Header Scroll Shadow
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-mimic-sm');
+                header.classList.add('dark:shadow-mimic-white-sm');
+            } else {
+                header.classList.remove('shadow-mimic-sm');
+                header.classList.remove('dark:shadow-mimic-white-sm');
+            }
+        });
+    </script>
+</body>
+
+</html>

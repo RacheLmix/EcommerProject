@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="vi" class="light scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MimicStore | Feedback Protocol (Sticker Mode)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        'mimic-indigo': '#4f46e5',
+                        'mimic-rose': '#f43f5e',
+                        'mimic-amber': '#f59e0b',
+                        'mimic-cyan': '#06b6d4',
+                        'mimic-bg-light': '#f8fafc',
+                        'mimic-bg-dark': '#0f172a',
+                    },
+                    boxShadow: {
+                        'mimic': '10px 10px 0px 0px rgba(0,0,0,1)',
+                        'mimic-sm': '5px 5px 0px 0px rgba(0,0,0,1)',
+                        'mimic-white': '10px 10px 0px 0px rgba(255,255,255,1)',
+                        'mimic-white-sm': '5px 5px 0px 0px rgba(255,255,255,1)',
+                    },
+                    animation: {
+                        'reveal-up': 'revealUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'shake': 'shake 0.5s ease-in-out',
+                        'float-y': 'floatY 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        revealUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px) rotate(2deg)' },
+                            '100%': { opacity: '1', transform: 'translateY(0) rotate(0deg)' },
+                        },
+                        shake: {
+                            '0%, 100%': { transform: 'translateX(0)' },
+                            '25%': { transform: 'translateX(-5px) rotate(-1deg)' },
+                            '75%': { transform: 'translateX(5px) rotate(1deg)' },
+                        },
+                        floatY: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .mimic-border {
+            border: 4px solid #000;
+        }
+
+        .dark .mimic-border {
+            border: 4px solid #fff;
+        }
+
+        .mimic-button {
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .mimic-button:active {
+            transform: translate(6px, 6px);
+            box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 1) !important;
+        }
+
+        .dark .mimic-button:active {
+            box-shadow: 0px 0px 0px 0px rgba(255, 255, 255, 1) !important;
+        }
+
+        /* Sticker Style */
+        .sticker-label {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #000;
+            color: #fff;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            transform: rotate(-3deg);
+            box-shadow: 4px 4px 0px 0px rgba(255, 63, 94, 0.5);
+        }
+
+        .dark .sticker-label {
+            background: #fff;
+            color: #000;
+        }
+
+        /* Level Bar System */
+        .level-bar {
+            height: 60px;
+            border: 4px solid #000;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dark .level-bar {
+            border-color: #fff;
+        }
+
+        .level-bar.selected {
+            height: 100px;
+            transform: translateY(-8px);
+            box-shadow: 8px 8px 0px 0px rgba(0, 0, 0, 1);
+        }
+
+        .dark .level-bar.selected {
+            box-shadow: 8px 8px 0px 0px rgba(255, 255, 255, 1);
+        }
+
+        .bg-oblique {
+            background-size: 80px 80px;
+            background-image: repeating-linear-gradient(45deg, rgba(79, 70, 229, 0.05) 0, rgba(79, 70, 229, 0.05) 20px, transparent 20px, transparent 40px);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 4px;
+            background: currentColor;
+            transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Oblique Pattern */
+        .pattern-dots {
+            background-image: radial-gradient(#000 2px, transparent 2px);
+            background-size: 20px 20px;
+            opacity: 0.1;
+        }
+
+        .dark .pattern-dots {
+            background-image: radial-gradient(#fff 2px, transparent 2px);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-mimic-bg-light dark:bg-mimic-bg-dark text-slate-900 dark:text-slate-100 transition-colors duration-500 overflow-x-hidden min-h-screen bg-oblique">
+
+    <header id="navbar"
+        class="fixed top-0 left-0 w-full z-50 border-b-4 border-black dark:border-white bg-white dark:bg-slate-950 h-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="home.html" class="flex items-center gap-2 group cursor-pointer">
+                <div
+                    class="w-10 h-10 mimic-border bg-mimic-amber flex items-center justify-center rotate-0 group-hover:rotate-12 transition-transform shadow-mimic-sm">
+                    <span class="text-black font-black text-xl">M</span>
+                </div>
+                <span class="text-2xl font-black tracking-tighter uppercase">MimicStore</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-bold uppercase tracking-wider">
+                <a href="../index.html" class="nav-link">Trang chủ</a>
+                <a href="products.html" class="nav-link">Sản phẩm</a>
+                <a href="pc-builder.html" class="nav-link">Build PC</a>
+                <a href="feedback.html" class="nav-link text-mimic-rose italic">Góp ý!</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <button onclick="toggleDarkMode()"
+                    class="w-10 h-10 flex items-center justify-center mimic-border bg-white dark:bg-slate-900 mimic-button shadow-mimic-sm">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-40 pb-20 px-6 max-w-5xl mx-auto">
+        <!-- Header Section -->
+        <div class="reveal mb-24 relative">
+            <div class="absolute -top-10 -left-10 w-32 h-32 pattern-dots pointer-events-none"></div>
+            <div class="sticker-label mb-6">#VOICE_YOUR_THOUGHTS</div>
+            <h1 class="text-7xl md:text-9xl font-black uppercase tracking-tighter leading-[0.8]">Trạm tiếp nhận
+                <br><span
+                    class="text-mimic-rose underline decoration-mimic-indigo decoration-[16px] underline-offset-[-8px]">phản
+                    hồi</span></h1>
+            <p class="mt-12 text-2xl font-black uppercase tracking-widest text-slate-400 group cursor-default">
+                Giúp <span class="hover:text-mimic-indigo transition-colors">MimicStore</span> trở nên vĩ đại hơn.
+            </p>
+        </div>
+
+        <form id="feedbackForm" class="space-y-20">
+            <!-- Level Bar Rating -->
+            <section class="reveal space-y-10">
+                <div class="flex items-center gap-6">
+                    <div class="w-16 h-1 bg-black dark:bg-white"></div>
+                    <h2 class="text-3xl font-black uppercase tracking-tighter italic">Tần số hài lòng</h2>
+                    <div class="flex-grow h-1 bg-black/10 dark:bg-white/10"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
+                    <!-- Rating 1 -->
+                    <div onclick="selectLevel(1)" class="level-bar bg-white dark:bg-slate-900 group" data-level="1">
+                        <div
+                            class="absolute inset-0 bg-slate-200 dark:bg-slate-800 opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <div class="absolute bottom-0 left-0 w-full h-[15%] bg-slate-400"></div>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center p-4">
+                            <span class="text-2xl group-hover:animate-shake">😡</span>
+                            <span
+                                class="text-[10px] font-black uppercase mt-2 opacity-0 group-hover:opacity-100 transition-all">Level_1</span>
+                        </div>
+                    </div>
+                    <!-- Rating 2 -->
+                    <div onclick="selectLevel(2)" class="level-bar bg-white dark:bg-slate-900 group" data-level="2">
+                        <div
+                            class="absolute inset-0 bg-mimic-amber/10 opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <div class="absolute bottom-0 left-0 w-full h-[35%] bg-mimic-amber opacity-30"></div>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center p-4">
+                            <span class="text-2xl group-hover:animate-shake">😕</span>
+                            <span
+                                class="text-[10px] font-black uppercase mt-2 opacity-0 group-hover:opacity-100 transition-all">Level_2</span>
+                        </div>
+                    </div>
+                    <!-- Rating 3 -->
+                    <div onclick="selectLevel(3)" class="level-bar bg-white dark:bg-slate-900 group" data-level="3">
+                        <div
+                            class="absolute inset-0 bg-mimic-cyan/10 opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <div class="absolute bottom-0 left-0 w-full h-[55%] bg-mimic-cyan opacity-40"></div>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center p-4">
+                            <span class="text-2xl group-hover:animate-shake">😐</span>
+                            <span
+                                class="text-[10px] font-black uppercase mt-2 opacity-0 group-hover:opacity-100 transition-all">Level_3</span>
+                        </div>
+                    </div>
+                    <!-- Rating 4 -->
+                    <div onclick="selectLevel(4)" class="level-bar bg-white dark:bg-slate-900 group selected"
+                        data-level="4">
+                        <div class="absolute inset-0 bg-mimic-indigo/10 opacity-100 transition-opacity"></div>
+                        <div class="absolute bottom-0 left-0 w-full h-[75%] bg-mimic-indigo opacity-50"></div>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center p-4">
+                            <span class="text-4xl animate-bounce">🙂</span>
+                            <span class="text-[10px] font-black uppercase mt-2 opacity-100">Level_4</span>
+                        </div>
+                    </div>
+                    <!-- Rating 5 -->
+                    <div onclick="selectLevel(5)" class="level-bar bg-white dark:bg-slate-900 group" data-level="5">
+                        <div
+                            class="absolute inset-0 bg-mimic-rose/10 opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <div class="absolute bottom-0 left-0 w-full h-[100%] bg-mimic-rose opacity-60"></div>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center p-4">
+                            <span class="text-2xl group-hover:animate-shake">🤩</span>
+                            <span
+                                class="text-[10px] font-black uppercase mt-2 opacity-0 group-hover:opacity-100 transition-all">Level_5</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Text & Category -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+                <!-- Data Log Section -->
+                <section class="reveal space-y-10" style="transition-delay: 100ms;">
+                    <div class="sticker-label bg-mimic-cyan !rotate-2 shadow-[4px_4px_0_0_black]">SELECT_CATEGORIES
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap gap-3">
+                            <label class="cursor-pointer">
+                                <input type="checkbox" class="hidden peer" checked>
+                                <span
+                                    class="px-6 py-3 mimic-border bg-white dark:bg-slate-950 font-black uppercase text-[10px] peer-checked:bg-mimic-indigo peer-checked:text-white transition-all shadow-mimic-sm block">Sản
+                                    phẩm</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="checkbox" class="hidden peer">
+                                <span
+                                    class="px-6 py-3 mimic-border bg-white dark:bg-slate-950 font-black uppercase text-[10px] peer-checked:bg-mimic-rose peer-checked:text-white transition-all shadow-mimic-sm block">Giao
+                                    nhận</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="checkbox" class="hidden peer">
+                                <span
+                                    class="px-6 py-3 mimic-border bg-white dark:bg-slate-950 font-black uppercase text-[10px] peer-checked:bg-mimic-amber peer-checked:text-white transition-all shadow-mimic-sm block">Hỗ
+                                    trợ</span>
+                            </label>
+                        </div>
+                        <div class="p-8 mimic-border bg-white dark:bg-slate-950 shadow-mimic-sm relative group">
+                            <div
+                                class="absolute -right-4 -top-4 w-12 h-12 mimic-border bg-mimic-rose flex items-center justify-center text-white animate-float-y">
+                                📝</div>
+                            <textarea placeholder="Ghi lại nhật ký trải nghiệm của bạn..." rows="5"
+                                class="w-full bg-transparent font-bold text-lg outline-none resize-none placeholder:text-slate-200 dark:placeholder:text-slate-700"></textarea>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Visual Evidence -->
+                <section class="reveal space-y-10" style="transition-delay: 200ms;">
+                    <div class="sticker-label bg-mimic-indigo !rotate-[-1deg] shadow-[4px_4px_0_0_black]">ATTACH_PRINTS
+                    </div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div
+                            class="aspect-video mimic-border bg-white dark:bg-slate-900 flex flex-col items-center justify-center group cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors border-dashed border-4">
+                            <div
+                                class="text-4xl mb-2 opacity-30 group-hover:opacity-100 group-hover:scale-110 transition-all">
+                                📸</div>
+                            <span class="text-[10px] font-black uppercase text-slate-400">Tải ảnh lên</span>
+                        </div>
+                        <div
+                            class="aspect-video bg-mimic-rose/5 border-mimic-rose border-4 border-dashed flex items-center justify-center relative overflow-hidden group cursor-help">
+                            <div
+                                class="text-[8px] font-black uppercase text-mimic-rose px-2 py-1 bg-white mimic-border relative z-10">
+                                Sample.png</div>
+                            <div class="absolute inset-0 bg-mimic-rose/10 pointer-events-none"></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Submit Station -->
+            <div class="reveal pt-12 border-t-8 border-black dark:border-white text-center">
+                <button type="submit" class="group relative inline-block">
+                    <div
+                        class="absolute inset-0 bg-mimic-rose mimic-border translate-x-4 translate-y-4 group-hover:translate-x-6 group-hover:translate-y-6 transition-transform">
+                    </div>
+                    <div
+                        class="relative mimic-border bg-black dark:bg-white text-white dark:text-black px-24 py-8 text-3xl font-black uppercase italic tracking-tighter mimic-button active:translate-x-4 active:translate-y-4">
+                        Gửi tín hiệu ngay
+                    </div>
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <footer
+        class="py-24 px-6 border-t-8 border-black dark:border-white bg-white dark:bg-slate-950 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-end gap-12 reveal">
+            <div class="space-y-6">
+                <div class="text-6xl font-black uppercase tracking-tighter italic">MimicStore</div>
+                <div class="flex gap-4">
+                    <div class="w-8 h-8 bg-mimic-indigo mimic-border shadow-mimic-sm"></div>
+                    <div class="w-8 h-8 bg-mimic-rose mimic-border shadow-mimic-sm"></div>
+                    <div class="w-8 h-8 bg-mimic-amber mimic-border shadow-mimic-sm"></div>
+                </div>
+            </div>
+            <div class="text-right space-y-2">
+                <div class="text-[10px] font-black uppercase tracking-[0.5em] text-slate-500">Operation: User_Pulse
+                </div>
+                <div class="text-xs font-black uppercase tracking-widest text-slate-400">© 2026 Designed in 2D Space
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function selectLevel(val) {
+            document.querySelectorAll('.level-bar').forEach(bar => {
+                bar.classList.remove('selected', 'shadow-mimic');
+                bar.querySelector('span:first-child').classList.add('text-2xl');
+                bar.querySelector('span:first-child').classList.remove('text-4xl', 'animate-bounce');
+                bar.querySelector('span:last-child').classList.add('opacity-0');
+                bar.querySelector('span:last-child').classList.remove('opacity-100');
+            });
+            const activeBar = document.querySelector(`.level-bar[data-level="${val}"]`);
+            activeBar.classList.add('selected');
+            activeBar.querySelector('span:first-child').classList.remove('text-2xl');
+            activeBar.querySelector('span:first-child').classList.add('text-4xl', 'animate-bounce');
+            activeBar.querySelector('span:last-child').classList.remove('opacity-0');
+            activeBar.querySelector('span:last-child').classList.add('opacity-100');
+        }
+
+        async function toggleDarkMode() {
+            const html = document.documentElement;
+            const isDark = html.classList.contains('dark');
+            const newTheme = isDark ? 'light' : 'dark';
+
+            if (!document.startViewTransition) {
+                html.classList.toggle('dark');
+                localStorage.theme = newTheme;
+                return;
+            }
+
+            html.setAttribute('data-transition', isDark ? 'shrink' : 'expand');
+            const transition = document.startViewTransition(() => {
+                html.classList.toggle('dark');
+                localStorage.theme = newTheme;
+            });
+
+            try { await transition.finished; }
+            finally { html.removeAttribute('data-transition'); }
+        }
+
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+
+        // Reveal observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>

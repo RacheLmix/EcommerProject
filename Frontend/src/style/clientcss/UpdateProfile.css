@@ -1,0 +1,268 @@
+/* UpdateProfile.css - Mimic 2D Aesthetic */
+
+.update-profile-page {
+    padding-top: var(--navbar-height);
+    min-height: 100vh;
+}
+
+.edit-section {
+    padding: 4rem 0;
+}
+
+.edit-card {
+    background: var(--mimic-bg-card);
+    border: 3px solid var(--mimic-border-color);
+    box-shadow: 8px 8px 0px var(--mimic-shadow-color);
+    padding: 3rem;
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.form-title {
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    border-bottom: 3px solid var(--mimic-border-color);
+    display: inline-block;
+    padding-bottom: 0.5rem;
+}
+
+/* Avatar Upload Styling */
+.avatar-upload-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.current-avatar {
+    width: 150px;
+    height: 150px;
+    border: 3px solid var(--mimic-border-color);
+    background: #fff;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    position: relative;
+}
+
+.current-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.upload-btn {
+    background: var(--mimic-indigo);
+    color: white;
+    border: 3px solid var(--mimic-border-color);
+    padding: 0.75rem 1.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 4px 4px 0px var(--mimic-border-color);
+}
+
+.upload-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--mimic-border-color);
+}
+
+.upload-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0px 0px 0px var(--mimic-border-color);
+}
+
+/* Form Grid */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.form-group.full-width {
+    grid-column: span 2;
+}
+
+.form-label {
+    display: block;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+    color: var(--mimic-text-main);
+}
+
+.form-input {
+    width: 100%;
+    background: var(--mimic-bg-main);
+    border: 3px solid var(--mimic-border-color);
+    padding: 1rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--mimic-text-main);
+    transition: all 0.2s;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--mimic-indigo);
+    box-shadow: 4px 4px 0px var(--mimic-indigo);
+    transform: translate(-2px, -2px);
+}
+
+/* Multi-step/Actions */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.5rem;
+}
+
+.btn-cancel {
+    background: #fff;
+    color: var(--mimic-text-main);
+    border: 3px solid var(--mimic-border-color);
+    padding: 1rem 2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-save {
+    background: var(--mimic-rose);
+    color: white;
+    border: 3px solid var(--mimic-border-color);
+    padding: 1rem 3rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 4px 4px 0px var(--mimic-border-color);
+}
+
+.btn-save:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--mimic-border-color);
+}
+
+/* Modal Styling */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-box {
+    background: var(--mimic-bg-card);
+    border: 4px solid var(--mimic-border-color);
+    box-shadow: 12px 12px 0px var(--mimic-shadow-color);
+    width: 100%;
+    max-width: 500px;
+    padding: 2rem;
+    transform: translateY(20px);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-overlay.active .modal-box {
+    transform: translateY(0);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    font-weight: 300;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.modal-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.option-btn {
+    border: 3px solid var(--mimic-border-color);
+    padding: 2rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.option-btn:hover {
+    background: var(--mimic-bg-main);
+    transform: translate(-3px, -3px);
+    box-shadow: 4px 4px 0px var(--mimic-border-color);
+}
+
+.option-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.option-text {
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .edit-card {
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+
+    .form-title {
+        font-size: 1.8rem;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn-save,
+    .btn-cancel {
+        width: 100%;
+    }
+}

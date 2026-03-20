@@ -1,0 +1,69 @@
+/* Modal Animations and Custom Styles */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap');
+
+/* Ensure font family works if Tailwind config is removed */
+body {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Animations */
+.animate-modal-in {
+    animation: modalIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-modal-out {
+    animation: modalOut 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-backdrop-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-backdrop-out {
+    animation: fadeOut 0.3s ease-in forwards;
+}
+
+/* Keyframes */
+@keyframes modalIn {
+    0% {
+        transform: scale(0.95) translateY(10px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes modalOut {
+    0% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.95) translateY(10px);
+        opacity: 0;
+    }
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}

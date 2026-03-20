@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@import "sileo/styles.css";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+    --font-primary: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+html,
+body {
+    font-family: var(--font-primary) !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Đảm bảo Toaster luôn nằm trên Header */
+[data-sileo-viewport] {
+    z-index: 9999 !important;
+}
+
+/* 
+   TRÁNH XUNG ĐỘT TOÀN CỤC:
+   Sileo sử dụng SVG filters (gooey effect), 
+   nên chúng ta cần đảm bảo các phần tử của nó không bị ghi đè opacity hay visibility.
+*/
+[data-sileo-canvas] {
+    opacity: 1 !important;
+}
+
+[data-sileo-pill],
+[data-sileo-body] {
+    opacity: 1 !important;
+}

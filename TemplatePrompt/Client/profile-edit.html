@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MimicStore | Edit Profile</title>
+    <link rel="stylesheet" href="../css/profile-edit.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container justify-between items-center flex" style="width: 100%;">
+            <a href="home.html" class="nav-logo">
+                <div class="nav-icon-box">M</div>
+                MimicStore
+            </a>
+            <div class="nav-links">
+                <a href="home.html">Trang chủ</a>
+                <a href="products.html">Sản phẩm</a>
+                <a href="pc-builder.html">Build PC</a>
+                <a href="#">Cộng đồng</a>
+            </div>
+            <div class="flex gap-4">
+                <button class="mimic-border bg-white mimic-shadow-sm" style="padding: 0.5rem; cursor: pointer;">
+                    <span class="mimic-icon icon-search"></span>
+                </button>
+                <div class="avatar-wrapper mimic-border">
+                    <img src="https://ui-avatars.com/api/?name=User+Name&background=random" alt="User">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- Edit Form Section -->
+        <section class="edit-section animate-reveal-up">
+            <div class="edit-card mimic-border mimic-shadow-lg">
+                <h1 class="form-title font-black">Cập nhật hồ sơ</h1>
+
+                <form action="#" method="POST" enctype="multipart/form-data">
+
+                    <div class="avatar-upload-wrapper">
+                        <div class="current-avatar mimic-border mimic-shadow">
+                            <img src="https://ui-avatars.com/api/?name=Nguyen+Van+A&background=0D8ABC&color=fff"
+                                alt="Current Avatar">
+                        </div>
+                        <div class="upload-btn-wrapper">
+                            <button type="button" class="upload-btn" onclick="openModal()">Chọn ảnh mới</button>
+                            <input type="file" name="avatar" accept="image/*" style="display: none;">
+                        </div>
+                        <p style="margin-top: 0.5rem; font-size: 0.8rem; color: #64748b;">Dung lượng tối đa: 2MB</p>
+                    </div>
+
+                    <div class="form-content">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Họ</label>
+                                <input type="text" class="form-input" name="first_name" value="Nguyễn" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Tên</label>
+                                <input type="text" class="form-input" name="last_name" value="Văn A" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input" name="email" value="nguyenvana@example.com"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Số điện thoại</label>
+                                <input type="tel" class="form-input" name="phone" value="0912345678" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="form-label">Mật khẩu mới (Để trống nếu không đổi)</label>
+                                <input type="password" class="form-input" name="password" placeholder="********">
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="form-label">Xác nhận mật khẩu</label>
+                                <input type="password" class="form-input" name="password_confirmation"
+                                    placeholder="********">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <a href="profile.html" class="btn-cancel">Hủy bỏ</a>
+                            <button type="submit" class="btn-save">Lưu thay đổi</button>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Avatar Selection Modal -->
+    <div class="modal-overlay" id="avatarModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 class="modal-title">Chọn ảnh đại diện</h2>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+
+            <!-- Options View -->
+            <div class="modal-options" id="modalOptions">
+                <div class="option-btn" onclick="triggerFileUpload()">
+                    <span class="option-icon">📂</span>
+                    <span class="option-text">Tải lên từ máy</span>
+                </div>
+                <div class="option-btn" onclick="showUrlInput()">
+                    <span class="option-icon">🔗</span>
+                    <span class="option-text">Dùng URL ảnh</span>
+                </div>
+            </div>
+
+            <!-- URL Input View -->
+            <div class="url-input-view" id="urlInputView">
+                <div class="form-group">
+                    <label class="form-label">Nhập URL hình ảnh</label>
+                    <input type="url" class="form-input" id="avatarUrlInput"
+                        placeholder="https://example.com/image.jpg">
+                </div>
+                <div class="form-actions" style="margin-top: 1rem;">
+                    <button type="button" class="btn-cancel" onclick="resetModal()">Quay lại</button>
+                    <button type="button" class="btn-save" onclick="applyAvatarUrl()">Xác nhận</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('avatarModal');
+        const fileInput = document.querySelector('input[name="avatar"]');
+        const avatarPreview = document.querySelector('.current-avatar img');
+
+        function openModal() {
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            setTimeout(resetModal, 300); // Reset after animation
+        }
+
+        function resetModal() {
+            document.getElementById('modalOptions').style.display = 'grid';
+            document.getElementById('urlInputView').classList.remove('active');
+            document.getElementById('avatarUrlInput').value = '';
+        }
+
+        function triggerFileUpload() {
+            fileInput.click();
+            closeModal();
+        }
+
+        function showUrlInput() {
+            document.getElementById('modalOptions').style.display = 'none';
+            document.getElementById('urlInputView').classList.add('active');
+        }
+
+        function applyAvatarUrl() {
+            const url = document.getElementById('avatarUrlInput').value;
+            if (url) {
+                avatarPreview.src = url;
+                closeModal();
+            }
+        }
+
+        // Preview local file upload
+        fileInput.addEventListener('change', function (e) {
+            if (this.files && this.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    avatarPreview.src = e.target.result;
+                }
+                reader.readAsDataURL(this.files[0]);
+            }
+        });
+
+        // Close modal when clicking outside
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+
+</html>

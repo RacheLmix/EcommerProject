@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập | Minimal Motion</title>
+    <link rel="stylesheet" href="css/auth-login.css">
+</head>
+
+<body class="login-wrapper">
+
+    <!-- Background Decoration -->
+    <div class="login-bg-decoration">
+        <div class="login-blob login-blob-1"></div>
+        <div class="login-blob login-blob-2"></div>
+    </div>
+
+    <div class="login-container">
+        <!-- Header -->
+        <div class="login-header">
+            <h1 class="login-title">Chào mừng,</h1>
+            <p class="login-subtitle">Hãy đăng nhập để tiếp tục.</p>
+        </div>
+
+        <form>
+            <!-- Email Input -->
+            <div class="login-input-group login-delay-100">
+                <input type="email" id="email" required class="login-input" placeholder="Email">
+                <label for="email" class="login-label">Email của bạn</label>
+                <div class="login-underline"></div>
+            </div>
+
+            <!-- Password Input -->
+            <div class="login-input-group login-delay-200">
+                <input type="password" id="password" required class="login-input" placeholder="Password">
+                <label for="password" class="login-label">Mật khẩu</label>
+                <div class="login-underline"></div>
+            </div>
+
+            <!-- Actions -->
+            <div class="login-actions login-delay-300">
+                <label class="login-checkbox-label">
+                    <div class="login-checkbox-box">
+                        <input type="checkbox" class="login-checkbox-input">
+                        <svg class="login-checkbox-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7">
+                            </path>
+                        </svg>
+                        <div class="login-checkbox-bg"></div>
+                    </div>
+                    <span class="login-remember-text">Ghi nhớ tôi</span>
+                </label>
+                <a href="#" class="login-forgot-pass">
+                    Quên mật khẩu?
+                </a>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="login-btn-container login-delay-400">
+                <button type="submit" class="login-btn">
+                    <div class="login-btn-shine"></div>
+                    <span class="login-btn-content">
+                        Đăng nhập
+                        <svg class="login-btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </span>
+                </button>
+            </div>
+        </form>
+
+        <!-- Footer -->
+        <div class="login-footer login-delay-400">
+            Chưa có tài khoản?
+            <a href="register.html" class="login-create-account">
+                Tạo ngay
+                <span class="login-create-line"></span>
+            </a>
+        </div>
+    </div>
+</body>
+
+</html>

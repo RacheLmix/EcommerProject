@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Demo | Minimal Motion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/notification.css">
+    <style>
+        /* Fallback font family since we removed tailwind config */
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-gray-50 h-screen flex flex-col items-center justify-center relative overflow-hidden selection:bg-gray-900 selection:text-white gap-8">
+
+    <!-- Background Decoration -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute top-[-10%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-gray-200/50 blur-[100px]"></div>
+        <div class="absolute bottom-[-10%] left-[-10%] w-[35vw] h-[35vw] rounded-full bg-gray-200/50 blur-[100px]">
+        </div>
+    </div>
+
+    <!-- Notification Component -->
+    <div class="notif-container">
+        <div id="notification" class="notif-blob">
+            <div class="notif-content">
+                <!-- Icon -->
+                <div class="notif-icon-box" id="notif-icon">
+                    <!-- Icon SVG injected by JS -->
+                </div>
+                <!-- Text -->
+                <span id="notif-message" class="text-sm font-medium">Message text goes here</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Demo Controls -->
+    <div class="z-10 text-center space-y-4">
+        <h1 class="text-3xl font-light text-gray-900">Dynamic Notification</h1>
+        <p class="text-gray-500 font-light max-w-md mx-auto">
+            Bấm nút bên dưới để xem hiệu ứng thông báo "Dynamic Island" style: Trượt xuống -> Mở rộng.
+        </p>
+
+        <div class="flex gap-4 justify-center mt-8">
+            <button onclick="showNotification('success')"
+                class="px-6 py-3 bg-gray-900 text-white font-medium rounded-xl hover:shadow-lg hover:shadow-gray-900/20 transition-all active:scale-95">
+                Thông báo Thành công
+            </button>
+            <button onclick="showNotification('error')"
+                class="px-6 py-3 bg-white text-red-500 border border-red-200 font-medium rounded-xl hover:bg-red-50 hover:border-red-300 transition-all active:scale-95">
+                Thông báo Lỗi
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let notifTimeout;
+
+        function showNotification(type) {
+            const notif = document.getElementById('notification');
+            const iconBox = document.getElementById('notif-icon');
+            const messageEl = document.getElementById('notif-message');
+
+            // Reset Animation if currently active
+            notif.classList.remove('active', 'exit');
+            void notif.offsetWidth; // Trigger reflow
+
+            // Content Setup
+            if (type === 'success') {
+                iconBox.innerHTML = `
+                    <svg class="w-5 h-5 notif-success-text" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                `;
+                messageEl.textContent = 'Đăng nhập thành công! Chào mừng trở lại.';
+            } else {
+                iconBox.innerHTML = `
+                    <svg class="w-5 h-5 notif-error-text" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                `;
+                messageEl.textContent = 'Email hoặc mật khẩu không chính xác.';
+            }
+
+            // Start Animation
+            notif.classList.add('active');
+
+            // Auto Dismiss
+            clearTimeout(notifTimeout);
+            notifTimeout = setTimeout(() => {
+                notif.classList.remove('active');
+                notif.classList.add('exit');
+            }, 3000); // Show for 3 seconds
+        }
+    </script>
+</body>
+
+</html>

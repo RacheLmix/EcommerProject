@@ -1,0 +1,236 @@
+.order-show-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    animation: slideUpFade 0.5s ease forwards;
+}
+
+.order-section {
+    background-color: var(--card-bg);
+    border-radius: var(--radius-xl);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--bg-color);
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.summary-row.total {
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: var(--text-main);
+    border-top: 1px solid var(--border-color);
+    padding-top: 1rem;
+    margin-top: 1rem;
+}
+
+.order-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--bg-color);
+}
+
+.order-item:last-child {
+    border-bottom: none;
+}
+
+.item-image {
+    width: 60px;
+    height: 60px;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-color);
+    object-fit: cover;
+}
+
+.item-details {
+    flex: 1;
+}
+
+.item-name {
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 0.25rem;
+}
+
+.item-meta {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.timeline-item {
+    padding-left: 1.5rem;
+    position: relative;
+    padding-bottom: 1.5rem;
+    border-left: 2px solid var(--bg-color);
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    border: 2px solid var(--card-bg);
+}
+
+.timeline-date {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+}
+
+.timeline-status {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* Custom Status Dropdown Mimic 2D */
+.mimic-status-container {
+    position: relative;
+    user-select: none;
+    min-width: 200px;
+    z-index: 50;
+    /* Base level higher than side-col content */
+}
+
+.mimic-status-container.open {
+    z-index: 1001;
+    /* Max level when open */
+}
+
+.mimic-status-trigger {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background: var(--card-bg);
+    border: 3px solid var(--text-main);
+    box-shadow: 4px 4px 0px var(--text-main);
+    cursor: pointer;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mimic-status-trigger:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--text-main);
+}
+
+.mimic-status-trigger:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0px 0px 0px var(--text-main);
+}
+
+.mimic-status-trigger .chevron {
+    transition: transform 0.3s ease;
+}
+
+.mimic-status-container.open .mimic-status-trigger .chevron {
+    transform: rotate(180deg);
+}
+
+.mimic-status-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    background: var(--card-bg);
+    border: 3px solid var(--text-main);
+    box-shadow: 8px 8px 0px var(--text-main);
+    z-index: 1000;
+    overflow: hidden;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.mimic-status-item {
+    padding: 0.75rem 1rem;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-bottom: 2px solid var(--bg-color);
+    transition: all 0.2s;
+}
+
+.mimic-status-item:last-child {
+    border-bottom: none;
+}
+
+.mimic-status-item:hover {
+    background: var(--bg-color);
+    padding-left: 1.5rem;
+    color: var(--primary-color);
+}
+
+.mimic-status-item.current {
+    background: var(--bg-color);
+    color: var(--text-secondary);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Fix Stacking Context for Dropdown */
+.page-header {
+    position: relative;
+    z-index: 10;
+}
+
+.page-header:has(.mimic-status-container.open),
+.page-header.z-above {
+    z-index: 1100;
+}
+
+/* Status Labels Colors */
+.status-pending {
+    color: var(--text-secondary);
+}
+
+.status-processing {
+    color: #4f46e5;
+}
+
+.status-shipped {
+    color: #f59e0b;
+}
+
+.status-delivered {
+    color: #10b981;
+}
+
+.status-cancelled {
+    color: #f43f5e;
+}
+
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.95) translateY(-10px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}

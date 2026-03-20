@@ -1,0 +1,634 @@
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --font-main: 'Outfit', sans-serif;
+    --color-mimic-indigo: #4f46e5;
+    --color-mimic-rose: #f43f5e;
+    --color-mimic-amber: #f59e0b;
+    --color-mimic-cyan: #06b6d4;
+    --color-bg-light: #f8fafc;
+    --color-bg-dark: #0f172a;
+    --color-text-light: #0f172a;
+    --color-text-dark: #f1f5f9;
+    --color-black: #000;
+    --color-white: #fff;
+    --color-slate-50: #f8fafc;
+    --color-slate-100: #f1f5f9;
+    --color-slate-200: #e2e8f0;
+    --color-slate-400: #94a3b8;
+    --color-slate-500: #64748b;
+    --color-slate-700: #334155;
+    --color-slate-800: #1e293b;
+    --color-slate-900: #0f172a;
+    --color-slate-950: #020617;
+    --border-width: 3px;
+    --shadow-distance: 8px;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+@keyframes float-delayed {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+@keyframes slide-in-bottom {
+    0% {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slide-in-left {
+    0% {
+        transform: translateX(-50px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* --- GLOBAL STYLES --- */
+body {
+    /* font-family removal to use global Inter */
+    background-color: var(--color-bg-light);
+    color: var(--color-text-light);
+    margin: 0;
+    overflow-x: hidden;
+    transition: background-color 0.5s, color 0.5s;
+}
+
+html.dark body {
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-dark);
+}
+
+/* Background Grid Pattern */
+.bg-grid {
+    background-size: 40px 40px;
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+}
+
+body.dark .bg-grid {
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
+
+/* --- UTILITIES --- */
+.mimic-border {
+    border: var(--border-width) solid var(--color-black);
+}
+
+body.dark .mimic-border {
+    border: var(--border-width) solid var(--color-white);
+}
+
+.mimic-button {
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    border: none;
+    outline: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mimic-button:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 1) !important;
+}
+
+body.dark .mimic-button:active {
+    box-shadow: 0px 0px 0px 0px rgba(255, 255, 255, 1) !important;
+}
+
+/* Shadows */
+.shadow-mimic {
+    box-shadow: 8px 8px 0px 0px rgba(0, 0, 0, 1);
+}
+
+.shadow-mimic-sm {
+    box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+}
+
+body.dark .shadow-mimic {
+    box-shadow: 8px 8px 0px 0px rgba(255, 255, 255, 1);
+}
+
+html.dark .shadow-mimic-sm {
+    box-shadow: 4px 4px 0px 0px rgba(255, 255, 255, 1);
+}
+
+.hover-shadow-mimic:hover {
+    box-shadow: 8px 8px 0px 0px rgba(0, 0, 0, 1);
+}
+
+body.dark .hover-shadow-mimic:hover {
+    box-shadow: 8px 8px 0px 0px rgba(255, 255, 255, 1);
+}
+
+/* Layout Containers */
+.container {
+    max-width: 80rem;
+    /* 7xl equivalent */
+    margin: 0 auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+/* --- HEADER STYLES REMOVED (Handled by Navmenu component) --- */
+
+/* --- SLIDER --- */
+.slider-section {
+    padding-top: 2rem;
+    padding-bottom: 4rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+.slider-container-box {
+    max-width: 80rem;
+    margin: 0 auto;
+    position: relative;
+}
+
+#banner-slider {
+    position: relative;
+    height: 500px;
+    overflow: hidden;
+    background-color: var(--color-white);
+}
+
+body.dark #banner-slider {
+    background-color: var(--color-slate-900);
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    transition: transform 0.6s cubic-bezier(0.8, 0, 0.2, 1);
+}
+
+.slide.active {
+    transform: translateX(0);
+}
+
+.slide.prev {
+    transform: translateX(-100%);
+}
+
+.slide.next {
+    transform: translateX(100%);
+}
+
+.slide-content-area {
+    padding: 3rem;
+    width: 66%;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: relative;
+}
+
+.stagger-in {
+    opacity: 0;
+    animation: slide-in-bottom 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.delay-1 {
+    animation-delay: 0.1s;
+}
+
+.delay-2 {
+    animation-delay: 0.2s;
+}
+
+.delay-3 {
+    animation-delay: 0.3s;
+}
+
+.delay-4 {
+    animation-delay: 0.4s;
+}
+
+.float-anim {
+    animation: float 6s ease-in-out infinite;
+}
+
+.float-anim-delayed {
+    animation: float-delayed 5s ease-in-out infinite;
+}
+
+@media(min-width: 768px) {
+    .slide-content-area {
+        padding: 5rem;
+    }
+}
+
+.slide-badge {
+    display: inline-block;
+    padding: 0.25rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.bg-cyan {
+    background-color: var(--color-mimic-cyan);
+}
+
+.bg-amber {
+    background-color: var(--color-mimic-amber);
+}
+
+.slide-title {
+    font-size: 3.75rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+    margin: 0;
+    text-shadow: 4px 4px 0px var(--color-slate-200);
+}
+
+body.dark .slide-title {
+    text-shadow: 4px 4px 0px var(--color-slate-800);
+}
+
+@media(min-width: 768px) {
+    .slide-title {
+        font-size: 6rem;
+    }
+}
+
+.text-indigo {
+    color: var(--color-mimic-indigo);
+}
+
+.text-rose {
+    color: var(--color-mimic-rose);
+}
+
+.slide-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-slate-500);
+    max-width: 28rem;
+    margin: 0;
+}
+
+.btn-cta {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    padding: 1rem 2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+body.dark .btn-cta {
+    background-color: var(--color-white);
+    color: var(--color-black);
+}
+
+.slide-vis {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 50%;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5rem;
+}
+
+.slide-icon-lg {
+    width: 100%;
+    aspect-ratio: 1/1;
+    background-color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6rem;
+}
+
+body.dark .slide-icon-lg {
+    background-color: var(--color-slate-800);
+}
+
+.rotate-3 {
+    transform: rotate(3deg);
+}
+
+.-rotate-3 {
+    transform: rotate(-3deg);
+}
+
+.vis-element {
+    position: absolute;
+    border: var(--border-width) solid var(--color-black);
+    background: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    box-shadow: var(--shadow-distance) var(--shadow-distance) 0px 0px #000;
+}
+
+body.dark .vis-element {
+    background: var(--color-slate-900);
+    border-color: var(--color-white);
+    box-shadow: var(--shadow-distance) var(--shadow-distance) 0px 0px #fff;
+    color: var(--color-white);
+}
+
+.slider-ctrl {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3rem;
+    height: 3rem;
+    background-color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+body.dark .slider-ctrl {
+    background-color: var(--color-slate-800);
+}
+
+.slider-container-box:hover .slider-ctrl {
+    opacity: 1;
+}
+
+.ctrl-prev {
+    left: 1rem;
+}
+
+.ctrl-next {
+    right: 1rem;
+}
+
+/* --- MAIN CONTENT --- */
+main {
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8rem;
+}
+
+.section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+}
+
+.sect-title {
+    font-size: 2.25rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.05em;
+    margin-bottom: 0.5rem;
+}
+
+.accent-line {
+    width: 5rem;
+    height: 0.5rem;
+}
+
+.paginate-box {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.page-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: var(--color-white);
+    color: var(--color-black);
+    font-weight: 900;
+    border: var(--border-width) solid var(--color-black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.dark .page-btn {
+    background-color: var(--color-slate-800);
+}
+
+.page-btn.active {
+    background-color: var(--color-black);
+    color: var(--color-white);
+}
+
+body.dark .page-btn.active {
+    background-color: var(--color-white);
+    color: var(--color-black);
+}
+
+/* --- PRODUCT GRID (ĐÃ SỬA LỖI DARK MODE) --- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 2rem;
+}
+
+@media(min-width: 768px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(min-width: 1024px) {
+    .product-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.product-card {
+    background-color: var(--color-white);
+    padding: 1rem;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: 0 !important;
+    border: var(--border-width) solid var(--color-black);
+    /* Shadow mặc định cho Light Mode */
+    box-shadow: 8px 8px 0px 0px var(--color-black);
+    position: relative;
+    color: var(--color-text-light);
+    /* Default text color */
+}
+
+/* Fix lỗi Dark Mode: Background tối, Viền trắng, Shadow trắng */
+html.dark .product-card {
+    background-color: var(--color-slate-900) !important;
+    /* Force override */
+    border-color: var(--color-white) !important;
+    color: var(--color-text-dark) !important;
+    box-shadow: 8px 8px 0px 0px var(--color-white) !important;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    /* Hover Light Mode */
+    box-shadow: 12px 12px 0px 0px var(--color-black);
+}
+
+/* Fix lỗi Hover Dark Mode: Shadow vẫn phải là màu trắng */
+html.dark .product-card:hover {
+    box-shadow: 12px 12px 0px 0px var(--color-white) !important;
+}
+
+.prod-img-box {
+    aspect-ratio: 1/1;
+    background-color: var(--color-slate-100);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    border: var(--border-width) solid var(--color-black);
+    padding: 2rem;
+    color: var(--color-black);
+    /* Icon color */
+}
+
+html.dark .prod-img-box {
+    background-color: var(--color-slate-800) !important;
+    border-color: var(--color-white) !important;
+    color: var(--color-white) !important;
+}
+
+.prod-title {
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 0.875rem;
+    margin-bottom: 0.25rem;
+}
+
+.prod-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.prod-price {
+    font-weight: 900;
+    letter-spacing: -0.05em;
+}
+
+.price-strike {
+    font-size: 0.625rem;
+    opacity: 0.5;
+    text-decoration: line-through;
+    margin-left: 0.25rem;
+}
+
+.prod-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.act-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: var(--color-white);
+    border: var(--border-width) solid var(--color-black);
+    color: var(--color-black);
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+html.dark .act-btn {
+    background-color: var(--color-black);
+    /* Changed from slate-800 to black */
+    color: var(--color-white);
+    border-color: var(--color-white);
+}
+
+.act-btn:hover {
+    color: var(--color-mimic-indigo);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0px 0px var(--color-black);
+}
+
+/* Fix hover nút action trong Dark Mode */
+html.dark .act-btn:hover {
+    box-shadow: 4px 4px 0px 0px var(--color-white);
+}
+
+.act-btn.cart {
+    background-color: var(--color-white);
+    color: var(--color-black);
+}
+
+html.dark .act-btn.cart {
+    background-color: var(--color-black);
+    color: var(--color-white);
+}
+
+/* --- ICONS --- */
+/* Limit global svg style to specific icon containers if possible, or use a class */
+.mimic-icon,
+.act-btn svg,
+.featured-icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+/* --- REVEAL ANIMATIONS --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}

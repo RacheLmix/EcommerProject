@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Tech Loader</title>
+    <style>
+        /* --- CẤU HÌNH CHUNG --- */
+        :root {
+            --bg-dark: #0a0a12;
+            /* Đen xanh thẳm */
+            --neon-cyan: #00ffea;
+            /* Xanh neon chủ đạo */
+            --neon-purple: #bd00ff;
+            /* Tím neon điểm xuyết */
+            --font-tech: 'Courier New', Courier, monospace;
+            /* Font kiểu máy tính */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: var(--font-tech);
+        }
+
+        /* --- PHẦN LOADER CHÍNH --- */
+        #anime-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            /* Hiệu ứng khi biến mất: Phóng to và mờ dần */
+            transition: transform 0.6s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.6s ease-in;
+        }
+
+        .loader-system {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- CÁC VÒNG TRÒN TECH --- */
+        .ring {
+            position: absolute;
+            border-radius: 50%;
+            background: transparent;
+        }
+
+        /* Vòng ngoài cùng - Nét đứt, quay chậm */
+        .ring-outer {
+            width: 180px;
+            height: 180px;
+            border: 2px dashed var(--neon-cyan);
+            box-shadow: 0 0 10px var(--neon-cyan);
+            /* Cubic-bezier tạo chuyển động giật cục đặc trưng của anime */
+            animation: spin-cw 4s infinite cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            opacity: 0.7;
+        }
+
+        /* Vòng giữa - Mỏng, màu tím, quay ngược chiều */
+        .ring-middle {
+            width: 140px;
+            height: 140px;
+            border: 1px solid var(--neon-purple);
+            border-top: 2px solid var(--neon-cyan);
+            border-bottom: 2px solid var(--neon-cyan);
+            animation: spin-ccw 2s infinite linear;
+        }
+
+        /* Vòng trong cùng - Phát sáng mạnh, quay nhanh */
+        .ring-inner {
+            width: 80px;
+            height: 80px;
+            border: 3px solid transparent;
+            border-top: 3px solid var(--neon-cyan);
+            filter: drop-shadow(0 0 8px var(--neon-cyan));
+            animation: spin-cw 1s infinite cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        /* Lõi trung tâm */
+        .core {
+            width: 30px;
+            height: 30px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 20px var(--neon-cyan), 0 0 40px var(--neon-purple);
+            animation: pulse-core 0.8s infinite alternate;
+        }
+
+        /* --- TEXT HIỆU ỨNG GLITCH --- */
+        .loading-status {
+            margin-top: 40px;
+            color: var(--neon-cyan);
+            letter-spacing: 4px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 1.2rem;
+            position: relative;
+            /* Tạo hiệu ứng bóng chồng màu (Chromatic Aberration) */
+            text-shadow: 2px 0 0 var(--neon-purple), -2px 0 0 red;
+            animation: text-flicker 0.1s infinite alternate;
+        }
+
+        .loading-status::after {
+            content: '...';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+        /* --- KEYFRAMES ANIMATION --- */
+        @keyframes spin-cw {
+
+            /* Quay cùng chiều kim đồng hồ */
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes spin-ccw {
+
+            /* Quay ngược chiều */
+            to {
+                transform: rotate(-360deg);
+            }
+        }
+
+        @keyframes pulse-core {
+
+            /* Lõi đập */
+            from {
+                transform: scale(0.8);
+                opacity: 0.7;
+            }
+
+            to {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        @keyframes text-flicker {
+
+            /* Chữ nhấp nháy nhẹ kiểu lỗi mạch */
+            0% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0.8;
+                transform: translateX(1px);
+            }
+        }
+
+        @keyframes dots {
+
+            /* Dấu chấm động */
+            0%,
+            20% {
+                content: '';
+            }
+
+            40% {
+                content: '.';
+            }
+
+            60% {
+                content: '..';
+            }
+
+            80%,
+            100% {
+                content: '...';
+            }
+        }
+
+        /* --- NỘI DUNG CHÍNH (Ẩn) --- */
+        #main-content {
+            display: none;
+            /* Ẩn hẳn khi chưa load xong */
+            color: var(--neon-cyan);
+            text-align: center;
+        }
+
+        /* Class để kích hoạt hiệu ứng biến mất */
+        .loader-finish {
+            opacity: 0;
+            /* Phóng to cực đại khi biến mất tạo cảm giác bay vào không gian */
+            transform: scale(4);
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="anime-loader">
+        <div class="loader-system">
+            <div class="ring ring-outer"></div>
+            <div class="ring ring-middle"></div>
+            <div class="ring ring-inner"></div>
+            <div class="core"></div>
+        </div>
+        <div class="loading-status">System Sync</div>
+    </div>
+
+    <main id="main-content">
+        <h1>ACCESS GRANTED</h1>
+        <p>Welcome to the system unit.</p>
+    </main>
+
+    <script>
+        // Giả lập thời gian tải (ví dụ 3 giây)
+        setTimeout(() => {
+            const loader = document.getElementById('anime-loader');
+            const mainContent = document.getElementById('main-content');
+
+            // Bước 1: Kích hoạt animation biến mất (phóng to và mờ đi)
+            loader.classList.add('loader-finish');
+
+            // Bước 2: Sau khi animation biến mất chạy xong (0.6s) thì hiện nội dung chính
+            setTimeout(() => {
+                loader.style.display = 'none';
+                mainContent.style.display = 'block';
+            }, 600); // Thời gian này phải khớp với transition trong CSS
+
+        }, 3000); // 3 giây chờ
+    </script>
+</body>
+
+</html>

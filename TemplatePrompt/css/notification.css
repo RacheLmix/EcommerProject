@@ -1,0 +1,165 @@
+/* Notification Animations and Styles */
+/* Scoped variables to avoid global conflicts */
+
+.notif-container {
+    /* Define variables locally within the container */
+    --notif-slide-duration: 0.5s;
+    --notif-expand-duration: 0.4s;
+    --notif-total-duration: 0.9s;
+    --notif-bg: #111827;
+    /* gray-900 */
+    --notif-text: #ffffff;
+    --notif-height: 48px;
+    --notif-width-collapsed: 48px;
+    --notif-width-expanded: 400px;
+
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    /* Let clicks pass through when hidden */
+    font-family: inherit;
+    /* Inherit font from parent or set explicitly if needed */
+}
+
+/* The blob that morphs */
+.notif-blob {
+    background-color: var(--notif-bg);
+    color: var(--notif-text);
+    height: var(--notif-height);
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+    /* Default state: Hidden above */
+    width: var(--notif-width-collapsed);
+    transform: translateY(-150%);
+    opacity: 0;
+}
+
+/* Active State */
+.notif-blob.active {
+    animation: notifEnter var(--notif-total-duration) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    pointer-events: auto;
+}
+
+/* Exiting State */
+.notif-blob.exit {
+    animation: notifExit 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Content wrapper to handle fade in/out */
+.notif-content {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 0 1.5rem;
+    white-space: nowrap;
+    opacity: 0;
+}
+
+.notif-blob.active .notif-content {
+    animation: contentFadeIn 0.3s ease-out forwards;
+    animation-delay: var(--notif-slide-duration);
+    /* Wait for slide to finish/expand start */
+}
+
+.notif-blob.exit .notif-content {
+    animation: contentFadeOut 0.2s ease-in forwards;
+}
+
+/* Keyframes */
+/* 
+    Combined Animation for Entrance:
+    0% - 40%: Slide down (Translate Y), kept small width
+    40% - 100%: Expand Width, Reset Translate Y (if needed) 
+*/
+@keyframes notifEnter {
+    0% {
+        transform: translateY(-200%);
+        width: var(--notif-width-collapsed);
+        opacity: 0;
+    }
+
+    40% {
+        transform: translateY(0);
+        width: var(--notif-width-collapsed);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(0);
+        width: var(--notif-width-expanded);
+        opacity: 1;
+    }
+}
+
+@keyframes notifExit {
+    0% {
+        transform: translateY(0);
+        width: var(--notif-width-expanded);
+        opacity: 1;
+    }
+
+    40% {
+        transform: translateY(0);
+        width: var(--notif-width-collapsed);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-200%);
+        width: var(--notif-width-collapsed);
+        opacity: 0;
+    }
+}
+
+@keyframes contentFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes contentFadeOut {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+/* Icon styles */
+.notif-icon-box {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Success/Error Colors within the black blob */
+.notif-success-text {
+    color: #4ade80;
+}
+
+.notif-error-text {
+    color: #f87171;
+}

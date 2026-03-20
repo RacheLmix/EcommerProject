@@ -1,0 +1,929 @@
+/* Font Import */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    /* Mimic 2D Color Palette */
+    --mimic-indigo: #4f46e5;
+    --mimic-rose: #f43f5e;
+    --mimic-amber: #f59e0b;
+    --mimic-cyan: #06b6d4;
+    --mimic-green: #10b981;
+    --mimic-bg-light: #f8fafc;
+    --mimic-bg-dark: #0f172a;
+    --mimic-text-light: #1e293b;
+    --mimic-text-dark: #f1f5f9;
+    --mimic-border-color: #000000;
+    --mimic-shadow-color: rgba(0, 0, 0, 1);
+
+    /* Spacing & Sizes */
+    --navbar-height: 80px;
+}
+
+/* Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--mimic-bg-light);
+    color: var(--mimic-text-light);
+    line-height: 1.5;
+    overflow-x: hidden;
+    /* Dot Grid Background */
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Utilities */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.flex {
+    display: flex;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.gap-2 {
+    gap: 0.5rem;
+}
+
+.gap-4 {
+    gap: 1rem;
+}
+
+.gap-6 {
+    gap: 1.5rem;
+}
+
+.gap-8 {
+    gap: 2rem;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.font-black {
+    font-weight: 900;
+}
+
+.font-bold {
+    font-weight: 700;
+}
+
+.uppercase {
+    text-transform: uppercase;
+}
+
+/* Mimic 2D Specialized Classes */
+.mimic-border {
+    border: 3px solid var(--mimic-border-color);
+}
+
+.mimic-shadow {
+    box-shadow: 6px 6px 0px 0px var(--mimic-shadow-color);
+}
+
+.mimic-shadow-lg {
+    box-shadow: 10px 10px 0px 0px var(--mimic-shadow-color);
+}
+
+.mimic-shadow-sm {
+    box-shadow: 4px 4px 0px 0px var(--mimic-shadow-color);
+}
+
+.bg-white {
+    background-color: #ffffff;
+}
+
+.bg-indigo {
+    background-color: var(--mimic-indigo);
+    color: white;
+}
+
+.bg-rose {
+    background-color: var(--mimic-rose);
+    color: white;
+}
+
+.bg-amber {
+    background-color: var(--mimic-amber);
+    color: black;
+}
+
+.bg-cyan {
+    background-color: var(--mimic-cyan);
+    color: black;
+}
+
+.text-indigo {
+    color: var(--mimic-indigo);
+}
+
+.text-rose {
+    color: var(--mimic-rose);
+}
+
+/* Animation Classes */
+.animate-reveal-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: revealUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-left {
+    opacity: 0;
+    transform: translateX(30px);
+    animation: slideLeft 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pop {
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.delay-100 {
+    animation-delay: 0.1s;
+}
+
+.delay-200 {
+    animation-delay: 0.2s;
+}
+
+.delay-300 {
+    animation-delay: 0.3s;
+}
+
+.delay-400 {
+    animation-delay: 0.4s;
+}
+
+/* Keyframes */
+@keyframes revealUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideLeft {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Navbar */
+.navbar {
+    height: var(--navbar-height);
+    background-color: #fff;
+    border-bottom: 3px solid #000;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+}
+
+.nav-logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-icon-box {
+    width: 40px;
+    height: 40px;
+    background: #000;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: transform 0.2s;
+}
+
+.nav-logo:hover .nav-icon-box {
+    transform: rotate(12deg);
+}
+
+.nav-links a {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.9rem;
+    margin: 0 1rem;
+    position: relative;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--mimic-indigo);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background-color: var(--mimic-indigo);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Profile Header Section */
+.profile-header {
+    margin-top: calc(var(--navbar-height) + 3rem);
+    margin-bottom: 3rem;
+}
+
+.profile-card {
+    background: #fff;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-cover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    background: linear-gradient(45deg, var(--mimic-indigo), var(--mimic-cyan));
+    border-bottom: 3px solid #000;
+    z-index: 0;
+}
+
+.profile-content {
+    position: relative;
+    z-index: 1;
+    margin-top: 60px;
+    /* Offset for cover */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.avatar-wrapper {
+    width: 140px;
+    height: 140px;
+    background: #fff;
+    position: relative;
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.avatar-wrapper:hover {
+    transform: scale(1.05) rotate(-3deg);
+}
+
+.avatar-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.badge-role {
+    position: absolute;
+    bottom: -10px;
+    right: -10px;
+    background: var(--mimic-amber);
+    color: #000;
+    font-weight: 800;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.profile-name {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: -1px;
+}
+
+.profile-bio {
+    color: #64748b;
+    max-width: 600px;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.profile-stats {
+    display: flex;
+    gap: 3rem;
+    margin-bottom: 2rem;
+}
+
+.stat-item {
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.stat-item:hover {
+    transform: translateY(-5px);
+}
+
+.stat-value {
+    display: block;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--mimic-indigo);
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn {
+    padding: 0.75rem 2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0px 0px #000;
+}
+
+.btn:active {
+    transform: translate(0, 0);
+    box-shadow: 0px 0px 0px 0px #000;
+}
+
+/* Grid Layout for Main Content */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+/* Sidebar Menu */
+.menu-card {
+    background: #fff;
+    padding: 1.5rem;
+    position: sticky;
+    top: 100px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    font-weight: 700;
+    border: 3px solid transparent;
+    transition: all 0.2s;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    border-color: #000;
+    background: var(--mimic-bg-light);
+    transform: translateX(10px);
+    box-shadow: 4px 4px 0px 0px #000;
+}
+
+.menu-icon {
+    margin-right: 1rem;
+    font-size: 1.25rem;
+}
+
+.menu-badge {
+    margin-left: auto;
+    background: var(--mimic-rose);
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+}
+
+/* Content Area */
+.content-section h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.section-divider {
+    flex-grow: 1;
+    height: 4px;
+    background: #000;
+    border-radius: 2px;
+}
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.activity-card {
+    background: #fff;
+    padding: 1.5rem;
+    transition: all 0.3s;
+}
+
+.activity-card:hover {
+    transform: translateY(-8px);
+}
+
+.activity-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--mimic-cyan);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.activity-date {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.activity-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.activity-desc {
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+/* Footer */
+.footer {
+    background: #fff;
+    border-top: 3px solid #000;
+    padding: 4rem 0;
+    text-align: center;
+}
+
+.footer-socials {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.social-btn {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    transition: all 0.2s;
+}
+
+.social-btn:hover {
+    background: #000;
+    color: #fff;
+    transform: translateY(-5px);
+}
+
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-card {
+        position: static;
+    }
+
+    .profile-stats {
+        gap: 1.5rem;
+    }
+
+    .stat-value {
+        font-size: 1.5rem;
+    }
+
+    .nav-links {
+        display: none;
+        /* Simple mobile hide for now */
+    }
+
+
+    .profile-card {
+        padding: 1.5rem;
+    }
+}
+
+/* =========================================
+   CSS DRAWN ICONS
+   ========================================= */
+.mimic-icon {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    position: relative;
+    vertical-align: middle;
+}
+
+/* Icon Search: Magnifying Glass */
+.icon-search {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #000;
+    border-radius: 50%;
+    position: relative;
+    top: -2px;
+    left: -2px;
+}
+
+.icon-search::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 2px;
+    background: #000;
+    bottom: -3px;
+    right: -6px;
+    transform: rotate(45deg);
+}
+
+/* Icon Edit: Pencil */
+.icon-edit {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #000;
+    transform: rotate(45deg);
+    background: linear-gradient(to bottom right, #fff 50%, #000 50%);
+}
+
+.icon-edit::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 4px;
+    height: 4px;
+    background: #000;
+}
+
+/* Icon Settings: Gear */
+.icon-settings {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #000;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.icon-settings::before,
+.icon-settings::after {
+    content: '';
+    position: absolute;
+    background: #000;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+}
+
+.icon-settings::before {
+    width: 20px;
+    height: 6px;
+}
+
+.icon-settings::after {
+    width: 6px;
+    height: 20px;
+}
+
+/* Icon Chart: Bar Graph */
+.icon-chart {
+    display: flwx;
+    align-items: flex-end;
+    justify-content: space-between;
+    width: 18px;
+    height: 18px;
+}
+
+.icon-chart::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 4px;
+    height: 8px;
+    background: #000;
+    box-shadow: 6px 0 0 #000, 12px -6px 0 #000;
+    /* 3 bars */
+}
+
+/* Icon Box: Package */
+.icon-box {
+    width: 18px;
+    height: 16px;
+    border: 2px solid #000;
+    background: #fff;
+    position: relative;
+}
+
+.icon-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 100%;
+    background: #000;
+}
+
+.icon-box::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #000;
+}
+
+/* Icon Heart: Heart Shape */
+.icon-heart {
+    width: 10px;
+    height: 10px;
+    background: #000;
+    position: relative;
+    transform: rotate(45deg);
+    top: 2px;
+}
+
+.icon-heart::before,
+.icon-heart::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #000;
+    border-radius: 50%;
+}
+
+.icon-heart::before {
+    left: -5px;
+}
+
+.icon-heart::after {
+    top: -5px;
+}
+
+/* White Heart Variant */
+.icon-heart.white {
+    background: #fff;
+}
+
+.icon-heart.white::before,
+.icon-heart.white::after {
+    background: #fff;
+}
+
+/* Icon Ticket: Voucher */
+.icon-ticket {
+    width: 18px;
+    height: 12px;
+    background: #000;
+    position: relative;
+    top: 4px;
+}
+
+.icon-ticket::before,
+.icon-ticket::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #fff;
+    /* punch holes */
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.icon-ticket::before {
+    left: -2px;
+}
+
+.icon-ticket::after {
+    right: -2px;
+}
+
+/* Icon Bell: Notification */
+.icon-bell {
+    width: 14px;
+    height: 14px;
+    border-radius: 14px 14px 0 0;
+    border: 2px solid #000;
+    border-bottom: 0;
+    position: relative;
+    top: 2px;
+}
+
+.icon-bell::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: -2px;
+    width: 18px;
+    height: 4px;
+    background: #000;
+    border-radius: 2px;
+}
+
+.icon-bell::before {
+    content: '';
+    position: absolute;
+    bottom: -7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    background: #000;
+    border-radius: 50%;
+}
+
+/* Icon Logout: Door */
+.icon-logout {
+    width: 14px;
+    height: 18px;
+    border: 2px solid var(--mimic-rose);
+    border-bottom: 0;
+    position: relative;
+}
+
+.icon-logout::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px;
+    height: 2px;
+    background: var(--mimic-rose);
+}
+
+.icon-logout::before {
+    content: '';
+    position: absolute;
+    right: -4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-left: 4px solid var(--mimic-rose);
+}
+
+/* Icon Star */
+.icon-star {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 10px solid #000;
+    position: relative;
+    top: -2px;
+}
+
+.icon-star::after {
+    content: "";
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 10px solid #000;
+    position: absolute;
+    top: 3px;
+    left: -5px;
+}
+
+/* Icon Headset */
+.icon-headset {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #000;
+    border-bottom: 0;
+    border-radius: 20px 20px 0 0;
+    position: relative;
+}
+
+.icon-headset::before,
+.icon-headset::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    width: 6px;
+    height: 10px;
+    background: #000;
+    border-radius: 2px;
+}
+
+.icon-headset::before {
+    left: -3px;
+}
+
+.icon-headset::after {
+    right: -3px;
+}
+
+/* Icon Keyboard */
+.icon-keyboard {
+    width: 22px;
+    height: 14px;
+    border: 2px solid #000;
+    border-radius: 2px;
+    position: relative;
+    top: 3px;
+    background:
+        linear-gradient(90deg, transparent 2px, #000 2px) 2px 2px / 4px 4px,
+        linear-gradient(#000 2px, transparent 2px) 2px 2px / 100% 4px;
+    background-repeat: repeat;
+}

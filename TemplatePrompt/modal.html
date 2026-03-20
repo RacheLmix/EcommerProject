@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modal Demo | Minimal Motion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Link to external animations -->
+    <link rel="stylesheet" href="css/modal.css">
+</head>
+
+<body
+    class="bg-gray-50 h-screen flex items-center justify-center relative overflow-hidden selection:bg-gray-900 selection:text-white">
+
+    <!-- Background Decoration -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute top-[-10%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-gray-200/50 blur-[100px]"></div>
+        <div class="absolute bottom-[-10%] left-[-10%] w-[35vw] h-[35vw] rounded-full bg-gray-200/50 blur-[100px]">
+        </div>
+    </div>
+
+    <!-- Trigger Button -->
+    <button onclick="toggleModal('demo-modal')"
+        class="group relative px-8 py-4 bg-gray-900 text-white font-medium text-lg rounded-xl overflow-hidden transition-all duration-300 hover:shadow-lg hover:shadow-gray-900/20 active:scale-[0.98] z-10">
+        <div
+            class="absolute inset-0 bg-white/20 translate-y-full transition-transform duration-300 group-hover:translate-y-0">
+        </div>
+        <span class="relative z-10 flex items-center gap-2">
+            Mở Modal
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+        </span>
+    </button>
+
+    <!-- Modal Backdrop & Container -->
+    <div id="demo-modal" class="fixed inset-0 z-50 invisible opacity-0 transition-all duration-300" role="dialog"
+        aria-modal="true">
+
+        <!-- Backdrop -->
+        <div onclick="toggleModal('demo-modal')"
+            class="absolute inset-0 bg-gray-900/10 backdrop-blur-sm transition-opacity duration-300 opacity-0"
+            id="modal-backdrop">
+        </div>
+
+        <!-- Modal Content (Centered) -->
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div id="modal-panel"
+                class="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl p-8 opacity-0 transform scale-95 transition-all duration-300 shadow-gray-200/50">
+
+                <!-- Close Button -->
+                <button onclick="toggleModal('demo-modal')"
+                    class="absolute top-4 right-4 text-gray-400 hover:text-gray-900 transition-colors p-2 rounded-full hover:bg-gray-100">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                        </path>
+                    </svg>
+                </button>
+
+                <!-- Icon/Illustration -->
+                <div class="flex items-center justify-center w-12 h-12 rounded-full bg-gray-100 mb-6 mx-auto">
+                    <svg class="w-6 h-6 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+
+                <!-- Text Content -->
+                <div class="text-center mb-8">
+                    <h3 class="text-2xl font-light text-gray-900 mb-2">Thông báo quan trọng</h3>
+                    <p class="text-gray-500 font-light">
+                        Đây là modal được thiết kế theo phong cách Minimal Motion.
+                        Sử dụng Tailwind CSS và các animation từ file CSS riêng.
+                    </p>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex gap-3">
+                    <button onclick="toggleModal('demo-modal')"
+                        class="flex-1 px-4 py-3 bg-white text-gray-700 font-medium rounded-xl border border-gray-200 hover:bg-gray-50 hover:border-gray-300 transition-all duration-300">
+                        Đóng
+                    </button>
+                    <button onclick="toggleModal('demo-modal')"
+                        class="flex-1 px-4 py-3 bg-gray-900 text-white font-medium rounded-xl hover:shadow-lg hover:shadow-gray-900/20 transition-all duration-300">
+                        Xác nhận
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            const backdrop = document.getElementById('modal-backdrop');
+            const panel = document.getElementById('modal-panel');
+
+            if (modal.classList.contains('invisible')) {
+                // Open
+                modal.classList.remove('invisible');
+                modal.classList.remove('opacity-0');
+
+                // Animate Backdrop
+                backdrop.classList.remove('opacity-0');
+                backdrop.classList.add('animate-backdrop-in');
+
+                // Animate Panel
+                panel.classList.remove('opacity-0', 'scale-95');
+                panel.classList.add('animate-modal-in');
+            } else {
+                // Close
+                backdrop.classList.add('opacity-0');
+                panel.classList.add('opacity-0', 'scale-95');
+
+                setTimeout(() => {
+                    modal.classList.add('invisible');
+                    modal.classList.add('opacity-0');
+                    backdrop.classList.remove('animate-backdrop-in');
+                    panel.classList.remove('animate-modal-in');
+                }, 300); // 300ms matches JS logic, animations are slightly longer but opacity fades out faster or similar.
+                // backdrop-out is 0.3s (300ms), modal-out is 0.4s. 
+                // To be safe and clean, we should properly use 'animate-backdrop-out' which I defined in CSS but didn't use in JS yet.
+                // Let's update JS to use the OUT animations for better smoothness.
+            }
+        }
+
+        // Revised close function to use the new CSS animation classes properly
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            const backdrop = document.getElementById('modal-backdrop');
+            const panel = document.getElementById('modal-panel');
+
+            if (modal.classList.contains('invisible')) {
+                // OPEN
+                modal.classList.remove('invisible');
+                modal.classList.remove('opacity-0');
+
+                // Reset classes
+                backdrop.classList.remove('animate-backdrop-out');
+                panel.classList.remove('animate-modal-out');
+
+                // Add In classes
+                backdrop.classList.add('animate-backdrop-in');
+                panel.classList.add('animate-modal-in');
+
+            } else {
+                // CLOSE
+                // Remove In classes
+                backdrop.classList.remove('animate-backdrop-in');
+                panel.classList.remove('animate-modal-in');
+
+                // Add Out classes
+                backdrop.classList.add('animate-backdrop-out');
+                panel.classList.add('animate-modal-out');
+
+                // Wait for animation to finish
+                setTimeout(() => {
+                    modal.classList.add('invisible');
+                    modal.classList.add('opacity-0');
+                    backdrop.classList.remove('animate-backdrop-out');
+                    panel.classList.remove('animate-modal-out');
+                }, 380); // Wait slightly less than 0.4s to avoid flicker? Or exactly 400. 
+                // modal-out is 0.4s. Let's start with 400.
+            }
+        }
+    </script>
+</body>
+
+</html>

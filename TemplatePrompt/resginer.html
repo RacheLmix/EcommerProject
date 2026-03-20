@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Ký | Minimal Motion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/register-style.css">
+</head>
+
+<body>
+    <div class="register-page-wrapper">
+        <!-- Background Decoration -->
+        <div class="bg-decoration">
+            <div class="blob-1"></div>
+            <div class="blob-2"></div>
+        </div>
+
+        <div class="content-container">
+            <!-- Header -->
+            <div class="header">
+                <h1>Tạo tài khoản,</h1>
+                <p class="subtitle">Bắt đầu hành trình của bạn.</p>
+                <!-- Step Indicator -->
+                <div class="step-indicators">
+                    <div id="ind-1" class="indicator active"></div>
+                    <div id="ind-2" class="indicator"></div>
+                    <div id="ind-3" class="indicator"></div>
+                </div>
+            </div>
+
+            <form id="registerForm">
+
+                <!-- Step 1: Name & Email -->
+                <div id="step-1" class="step-container">
+                    <div class="input-group animate-slide-up delay-100">
+                        <input type="text" id="firstname" required placeholder="First Name">
+                        <label for="firstname" class="input-label">Họ</label>
+                        <div class="input-underline"></div>
+                    </div>
+
+                    <div class="input-group animate-slide-up delay-200">
+                        <input type="text" id="lastname" required placeholder="Last Name">
+                        <label for="lastname" class="input-label">Tên</label>
+                        <div class="input-underline"></div>
+                    </div>
+
+                    <div class="input-group mb-10 animate-slide-up delay-300">
+                        <input type="email" id="email" required placeholder="Email">
+                        <label for="email" class="input-label">Email</label>
+                        <div class="input-underline"></div>
+                    </div>
+
+                    <div class="animate-slide-up delay-400">
+                        <button type="button" onclick="nextStep(2)" class="btn-primary">
+                            <div class="btn-hover-effect"></div>
+                            <span class="btn-content">
+                                Tiếp tục
+                                <svg class="icon arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Phone -->
+                <div id="step-2" class="step-container hidden-state translate-right">
+                    <div class="input-group mb-10">
+                        <input type="tel" id="phone" required placeholder="Phone">
+                        <label for="phone" class="input-label">Số điện thoại</label>
+                        <div class="input-underline"></div>
+                    </div>
+
+                    <div class="actions-group">
+                        <button type="button" onclick="prevStep(1)" class="btn-secondary">
+                            Quay lại
+                        </button>
+                        <button type="button" onclick="nextStep(3)" class="btn-primary">
+                            <div class="btn-hover-effect"></div>
+                            <span class="btn-content">
+                                Tiếp tục
+                                <svg class="icon arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Password -->
+                <div id="step-3" class="step-container hidden-state translate-right">
+                    <div class="input-group">
+                        <input type="password" id="password" required placeholder="Password">
+                        <label for="password" class="input-label">Mật khẩu</label>
+                        <div class="input-underline"></div>
+                    </div>
+
+                    <div class="input-group mb-10">
+                        <input type="password" id="confirm-password" required placeholder="Confirm Password">
+                        <label for="confirm-password" class="input-label">Xác nhận mật khẩu</label>
+                        <div class="input-underline"></div>
+                    </div>
+
+                    <div class="actions-group">
+                        <button type="button" onclick="prevStep(2)" class="btn-secondary">
+                            Quay lại
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            <div class="btn-hover-effect"></div>
+                            <span class="btn-content">
+                                Đăng Ký
+                                <svg class="icon check" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+
+            <!-- Footer -->
+            <p class="footer animate-slide-up delay-500">
+                Đã có tài khoản?
+                <a href="login.html" class="link">
+                    Đăng nhập
+                </a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+
+        function updateIndicators(step) {
+            document.querySelectorAll('[id^="ind-"]').forEach((el, index) => {
+                if (index + 1 <= step) {
+                    el.classList.add('active');
+                } else {
+                    el.classList.remove('active');
+                }
+            });
+        }
+
+        function setActive(el) {
+            el.classList.remove('hidden-state', 'translate-right', 'translate-left');
+            el.style.transform = 'translateX(0)';
+        }
+
+        function setInactiveLeft(el) {
+            el.classList.add('hidden-state');
+            el.style.transform = 'translateX(-20px)';
+        }
+
+        function setInactiveRight(el) {
+            el.classList.add('hidden-state');
+            el.style.transform = 'translateX(20px)'; // Matches translate-right equivalent
+        }
+
+        function nextStep(step) {
+            if (step > 3) return;
+            const currentEl = document.getElementById(`step-${currentStep}`);
+            const nextEl = document.getElementById(`step-${step}`);
+
+            // Animate Current to Left
+            setInactiveLeft(currentEl);
+
+            // Animate Next from Right
+            nextEl.style.transition = 'none';
+            nextEl.style.transform = 'translateX(20px)';
+
+            // Force reflow
+            nextEl.offsetHeight;
+
+            nextEl.style.transition = '';
+            setTimeout(() => {
+                setActive(nextEl);
+            }, 50);
+
+            currentStep = step;
+            updateIndicators(step);
+        }
+
+        function prevStep(step) {
+            if (step < 1) return;
+            const currentEl = document.getElementById(`step-${currentStep}`);
+            const prevEl = document.getElementById(`step-${step}`);
+
+            // Animate Current to Right
+            setInactiveRight(currentEl);
+
+            // Animate Prev from Left
+            prevEl.style.transition = 'none';
+            prevEl.style.transform = 'translateX(-20px)';
+
+            // Force reflow
+            prevEl.offsetHeight;
+
+            prevEl.style.transition = '';
+            setTimeout(() => {
+                setActive(prevEl);
+            }, 50);
+
+            currentStep = step;
+            updateIndicators(step);
+        }
+    </script>
+</body>
+
+</html>

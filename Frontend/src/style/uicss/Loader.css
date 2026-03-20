@@ -1,0 +1,68 @@
+/* --- CẤU HÌNH LOADER --- */
+.anime-loader {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.5);
+    /* Nền sáng mờ nhẹ nhàng */
+    backdrop-filter: blur(4px);
+    /* Hiệu ứng kính mờ hiện đại */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+    border-radius: inherit;
+    transition: all 0.3s ease;
+}
+
+:global(.dark) .anime-loader {
+    background: rgba(10, 10, 12, 0.6);
+}
+
+.loader-spinner {
+    width: 48px;
+    height: 48px;
+    border: 3px solid rgba(0, 0, 0, 0.1);
+    /* Vòng tròn nền mờ */
+    border-left-color: var(--primary-color, #3b82f6);
+    /* Màu chính */
+    border-radius: 50%;
+    animation: spin 1s cubic-bezier(0.55, 0.25, 0.25, 0.7) infinite;
+    /* Quay mượt mà */
+    margin-bottom: 1rem;
+}
+
+.loading-status {
+    /* font-family removal to use global Inter */
+    font-weight: 500;
+    font-size: 0.875rem;
+    color: var(--text-secondary, #64748b);
+    letter-spacing: 0.025em;
+    animation: pulse-text 2s ease-in-out infinite;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse-text {
+
+    0%,
+    100% {
+        opacity: 0.8;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}

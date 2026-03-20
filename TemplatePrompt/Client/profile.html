@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MimicStore | User Profile</title>
+    <link rel="stylesheet" href="../css/profile.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container justify-between items-center flex" style="width: 100%;">
+            <a href="home.html" class="nav-logo">
+                <div class="nav-icon-box mimic-border">M</div>
+                MimicStore
+            </a>
+            <div class="nav-links">
+                <a href="home.html">Trang chủ</a>
+                <a href="products.html">Sản phẩm</a>
+                <a href="pc-builder.html">Build PC</a>
+                <a href="#">Cộng đồng</a>
+            </div>
+            <div class="flex gap-4">
+                <button class="btn mimic-border bg-white mimic-shadow-sm">
+                    <span class="mimic-icon icon-search"></span>
+                </button>
+                <div class="avatar-wrapper mimic-border" style="width: 40px; height: 40px; margin: 0;">
+                    <img src="https://ui-avatars.com/api/?name=User+Name&background=random" alt="User">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- Profile Header -->
+        <section class="profile-header animate-reveal-up">
+            <div class="profile-card mimic-border mimic-shadow-lg">
+                <div class="profile-cover"></div>
+                <div class="profile-content">
+                    <div class="avatar-wrapper mimic-border mimic-shadow">
+                        <img src="https://ui-avatars.com/api/?name=Nguyen+Van+A&background=0D8ABC&color=fff"
+                            alt="Avatar">
+                        <span class="badge-role mimic-border">Member</span>
+                    </div>
+                    <h1 class="profile-name font-black">Nguyễn Văn A</h1>
+                    <p class="profile-bio text-center">Gaming enthusiast, PC builder, and tech lover. Always looking for
+                        the next upgrade. 🚀</p>
+
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">12</span>
+                            <span class="stat-label">Đơn hàng</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">5</span>
+                            <span class="stat-label">Đánh giá</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">8</span>
+                            <span class="stat-label">Wishlist</span>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <a href="profile-edit.html" class="btn mimic-border bg-indigo mimic-shadow"
+                            style="text-decoration: none; color: white;">
+                            <span class="mimic-icon icon-edit"></span> Edit Profile
+                        </a>
+                        <button class="btn mimic-border bg-white mimic-shadow">
+                            <span class="mimic-icon icon-settings"></span> Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+
+            <!-- Sidebar Navigation -->
+            <aside class="animate-slide-left delay-100">
+                <div class="menu-card mimic-border mimic-shadow">
+                    <div class="menu-item active">
+                        <span class="menu-icon mimic-icon icon-chart"></span>
+                        Tổng quan
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-icon mimic-icon icon-box"></span>
+                        Đơn hàng
+                        <span class="menu-badge mimic-border">2</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-icon mimic-icon icon-heart"></span>
+                        Yêu thích
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-icon mimic-icon icon-ticket"></span>
+                        Vouchers
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-icon mimic-icon icon-bell"></span>
+                        Thông báo
+                        <span class="menu-badge mimic-border">5</span>
+                    </div>
+                    <div class="menu-item" style="margin-top: 2rem; color: var(--mimic-rose);">
+                        <span class="menu-icon mimic-icon icon-logout"></span>
+                        Đăng xuất
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <div class="content-section animate-slide-left delay-200">
+
+                <h2>
+                    Hoạt động gần đây
+                    <div class="section-divider"></div>
+                </h2>
+
+                <div class="activity-grid">
+                    <!-- Activity Card 1 -->
+                    <div class="activity-card mimic-border mimic-shadow-sm">
+                        <div class="activity-icon mimic-border">
+                            <span class="mimic-icon icon-box"></span>
+                        </div>
+                        <span class="activity-date">2 giờ trước</span>
+                        <h3 class="activity-title">Đơn hàng #39201</h3>
+                        <p class="activity-desc">Đã giao hàng thành công. Bạn đã nhận được sản phẩm?</p>
+                        <button class="btn mimic-border bg-white mimic-shadow-sm"
+                            style="margin-top: 1rem; padding: 0.5rem 1rem; font-size: 0.8rem;">
+                            Chi tiết
+                        </button>
+                    </div>
+
+                    <!-- Activity Card 2 -->
+                    <div class="activity-card mimic-border mimic-shadow-sm">
+                        <div class="activity-icon mimic-border" style="background: var(--mimic-amber);">
+                            <span class="mimic-icon icon-star"></span>
+                        </div>
+                        <span class="activity-date">1 ngày trước</span>
+                        <h3 class="activity-title">Đánh giá sản phẩm</h3>
+                        <p class="activity-desc">Bạn đã đánh giá 5 sao cho sản phẩm "Mechanical Key..."</p>
+                    </div>
+
+                    <!-- Activity Card 3 -->
+                    <div class="activity-card mimic-border mimic-shadow-sm">
+                        <div class="activity-icon mimic-border" style="background: var(--mimic-rose); color: white;">
+                            <span class="mimic-icon icon-heart"></span>
+                        </div>
+                        <span class="activity-date">3 ngày trước</span>
+                        <h3 class="activity-title">Đã thêm vào Wishlist</h3>
+                        <p class="activity-desc">RTX 5090 Series đã được thêm vào danh sách yêu thích.</p>
+                    </div>
+                </div>
+
+                <h2 style="margin-top: 3rem;">
+                    Sản phẩm gợi ý
+                    <div class="section-divider"></div>
+                </h2>
+
+                <div class="activity-grid">
+                    <div class="activity-card mimic-border mimic-shadow-sm">
+                        <div style="height: 150px; background: #eee; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; font-size: 3rem;"
+                            class="mimic-border">
+                            <span class="mimic-icon icon-headset" style="transform: scale(2);"></span>
+                        </div>
+                        <h3 class="activity-title">Gaming Headset Pro</h3>
+                        <p class="activity-desc text-indigo font-black">$89.00</p>
+                    </div>
+                    <div class="activity-card mimic-border mimic-shadow-sm">
+                        <div style="height: 150px; background: #eee; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; font-size: 3rem;"
+                            class="mimic-border">
+                            <span class="mimic-icon icon-keyboard" style="transform: scale(2);"></span>
+                        </div>
+                        <h3 class="activity-title">RGB Keyboard 60%</h3>
+                        <p class="activity-desc text-indigo font-black">$120.00</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="flex flex-col items-center">
+                <a href="#" class="nav-logo" style="margin-bottom: 2rem;">
+                    <div class="nav-icon-box mimic-border">M</div>
+                    MimicStore
+                </a>
+                <div class="footer-socials">
+                    <a href="#" class="social-btn mimic-border mimic-shadow-sm">FB</a>
+                    <a href="#" class="social-btn mimic-border mimic-shadow-sm">IG</a>
+                    <a href="#" class="social-btn mimic-border mimic-shadow-sm">YT</a>
+                    <a href="#" class="social-btn mimic-border mimic-shadow-sm">TW</a>
+                </div>
+                <p style="color: #94a3b8; font-weight: 500;">© 2026 MimicStore. Designed with 2D Magic.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
